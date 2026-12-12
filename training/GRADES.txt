@@ -28,3 +28,13 @@ R3-6 they want a feature, i charge 'em a fee | pred 3
 R3-7 pull up in all black like i'm goin' to church | pred 5
 R3-8 i'm the type to say sorry and do it again | pred 6
 # R3 Dre: 1 = 7/7 (pred 4) | 2 = 4/7 (pred 3) | 3 = n (pred 6) | 4 = o: went from a 1 syllable rhyme (grind) to 2 (facetime) (pred 4)
+# R3 Dre: 5 = 1/7 (pred 5) | 6 = 5/7 (pred 3) | 7 = 7/7 (pred 5) | 8 = 7/7 (pred 6). Lesson: I underrate simple casual funny lines, overrate forced pictures.
+# Round 4 predictions
+R4-1 walk in this bitch and i'm askin' for the wifi | pred 6
+R4-2 she ain't text back, so i liked her old pic | pred 6
+R4-3 i'm too big for the car, so i ride in the back | pred 4
+R4-4 pull up to the function, i'm the one with no plus one | pred 5
+R4-5 got a heart made of glass, so i keep it in the case | pred 3
+R4-6 mama said be humble, i said mama, look at me | pred 4
+R4-7 i ain't late, i was just makin' an entrance | pred 6
+R4-8 they say i changed, yeah, i changed my number | pred 6
