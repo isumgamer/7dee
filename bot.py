@@ -12,7 +12,8 @@ TOKEN = os.getenv("DISCORD_TOKEN")
 OWNER_ID = int(os.getenv("OWNER_ID", "0") or 0)
 MODEL = os.getenv("MODEL", "claude-sonnet-5-5")
 BARS_FOR_EVERYONE = os.getenv("BARS_FOR_EVERYONE", "no").lower() in ("yes", "true", "1")
-ai = anthropic.AsyncAnthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
+API_KEY = os.environ.pop("ANTHROPIC_API_KEY", "").strip()  # popped so the Bearer client never sends it as x-api-key
+ai = anthropic.AsyncAnthropic(api_key=API_KEY or None)
 
 def read(name):
     p = os.path.join(DIR, name)
@@ -74,9 +75,8 @@ async def ask(mode, msg, text):
                                          system=system, messages=list(memory[key_mem]))
             out = "".join(b.text for b in r.content if b.type == "text")
         except anthropic.AuthenticationError as first:
-            key = os.getenv("ANTHROPIC_API_KEY", "")
             try:  # some newer keys only work as a Bearer token
-                alt = anthropic.AsyncAnthropic(auth_token=key)
+                alt = anthropic.AsyncAnthropic(auth_token=API_KEY)
                 r = await alt.messages.create(model=MODEL, max_tokens=1500 if mode == "claude" else 700,
                                               system=system, messages=list(memory[key_mem]))
                 ai = alt
@@ -90,7 +90,7 @@ async def ask(mode, msg, text):
             print("AI error:", e, flush=True)
             memory[key_mem].pop()
             why = str(e).lower()
-            if isinstance(e, anthropic.AuthenticationError) or not os.getenv("ANTHROPIC_API_KEY"):
+            if isinstance(e, anthropic.AuthenticationError) or not API_KEY:
                 msg_txt = getattr(e, "message", str(e))[:180]
                 note = "API key rejected: " + msg_txt
             elif "credit" in why or "billing" in why:
