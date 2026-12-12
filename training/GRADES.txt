@@ -122,3 +122,14 @@ R12-5 [emo bridge slow] i don't cry no more, i just turn up the beat | pred 6
 R12-6 [emo chorus slow] stg i'm alright, i just don't sleep at night | pred 6
 R12-7 [rage verse fast] mosh pit, size eighteen, i ain't movin', you move | pred 6
 R12-8 [hood trap chorus normal] hold on, wait, who the fuck let him in | pred 5
+# R12 Dre: 1 jerk chorus = 7 (pred 5) | 2 jerk verse "plug, nah, the outlet" = 1, n (pred 6) | 3 melodic chorus = n,o fix "she said don't leave, said i'm already gone" (pred 6) | 4 passcode/wifi = 2 (pred 4) | 5 "don't cry no more, turn up the beat" = 1 (pred 6) | 6 "stg i'm alright, i just don't sleep at night" = 7 (pred 6) | 7 mosh pit size eighteen = 1 "ass" (pred 6) | 8 "hold on, wait, who the fuck let him in" = 7 (pred 5). 1 of 7 within 1.
+# LESSON: every set up / punchline joke I wrote (plug/outlet, passcode/wifi, size 18 mosh, legs/miles, plates, donut) scored 0 to 2. Every plain, real feeling or rude line scored 7. Size eighteen bars keep flopping unless dead simple.
+# Round 13 predictions (no built jokes; plain, real, rude)
+R13-1 [melodic chorus normal] she said she miss me, i said that's crazy | pred 6
+R13-2 [jerk verse fast] i ain't come to talk, i came to eat, where the food at | pred 5
+R13-3 [emo chorus slow] i don't wanna go home, 'cause home don't feel like home | pred 6
+R13-4 [rage chorus fast] move, move, move, get the fuck out my way | pred 6
+R13-5 [hood trap verse normal] i ain't got a car, but i still pull up | pred 6
+R13-6 [melodic verse normal] she want a date, i want a nap | pred 4
+R13-7 [emo verse slow] been through worse, this ain't even the worst | pred 6
+R13-8 [jerk chorus fast] hold on, wait, i ain't finish my plate | pred 3
