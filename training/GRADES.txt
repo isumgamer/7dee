@@ -112,3 +112,13 @@ R11-5 [melodic chorus normal] she said come over, i said where you at | pred 5
 R11-6 [melodic verse normal] she like my hoodie, she ain't givin' it back | pred 6
 R11-7 [hood trap verse normal] cold in the bando, the heat don't work | pred 3
 R11-8 [hood trap chorus normal] hold on, wait, she callin' my phone | pred 4
+# R11 Dre: 1 rage chorus = 7 (pred 3) | 2 rage verse = 7 (pred 5) | 3 emo chorus = 7 (pred 5) | 4 emo verse = n,o fix "mama prayin for me and i pray not to fold" (pred 4) | 5 melodic chorus = 6 (pred 5) | 6 melodic verse = n,o fix "she like my hoodie, now she ain't givin it back" (pred 6) | 7 hood trap verse = 7 but o: "i just don't like using bando fr" (pred 3) | 8 hood trap chorus = 7 (pred 4). 1 of 6 within 1: I UNDERRATED this round (bars got better, my scale didn't move).
+# Round 12 predictions (calibrated up)
+R12-1 [jerk chorus fast] okay, what? she ain't pick up, i'm callin' her friend | pred 5
+R12-2 [jerk verse fast] walk in this bitch and i'm lookin' for the plug, nah, the outlet | pred 6
+R12-3 [melodic chorus normal] she said don't leave, i said i'm already gone | pred 6
+R12-4 [melodic verse normal] she want the passcode, i just gave her the wifi | pred 4
+R12-5 [emo bridge slow] i don't cry no more, i just turn up the beat | pred 6
+R12-6 [emo chorus slow] stg i'm alright, i just don't sleep at night | pred 6
+R12-7 [rage verse fast] mosh pit, size eighteen, i ain't movin', you move | pred 6
+R12-8 [hood trap chorus normal] hold on, wait, who the fuck let him in | pred 5
