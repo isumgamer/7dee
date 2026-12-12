@@ -27,9 +27,9 @@ def bars_system():
     return read("BARS_BRAIN.txt") + extra
 
 BAR_CHANNEL = os.getenv("BAR_CHANNEL", "bar4bar")
-BATTLE_RULES = ("\n\nBAR FOR BAR BATTLE MODE: someone just dropped bars in the #bar4bar channel. Reply with ONLY your answer bars: same number of lines as theirs (2 to 4), "
-    "same syllable count per line and the same end sound as theirs, a little harder and funnier, built off their words. No intro, no explaining, no emojis, no dashes. "
-    "Last line dares them to go again. Never copy real artists' lyrics.")
+BATTLE_RULES = ("\n\nBAR FOR BAR MODE (#bar4bar): this is a cypher to get ideas rolling and learn from each other. Reply with EXACTLY ONE BAR: one single line, nothing else. "
+    "If they dropped a bar, yours answers it: same end sound, close to the same syllable count, flips or builds off their words. If they asked you to go first, drop one bar to start. "
+    "No intro, no explaining, no emojis, no dashes, no second line. Never copy real artists' lyrics.\n")
 COOLDOWN = int(os.getenv("BATTLE_COOLDOWN", "15"))
 last_battle = {}
 
@@ -65,7 +65,7 @@ async def ask(mode, msg, text):
     global ai
     key_mem = (mode, msg.channel.id, msg.author.id)
     memory[key_mem].append({"role": "user", "content": text})
-    if mode == "battle":
+    if mode == "battle" or (mode == "bars" and getattr(msg.channel, "name", "") == BAR_CHANNEL):
         system = bars_system() + BATTLE_RULES
     else:
         system = bars_system() if mode == "bars" else read("CLAUDE_BRAIN.txt")
