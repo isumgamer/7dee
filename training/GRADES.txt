@@ -165,3 +165,12 @@ R15-8 [melodic verse slow] i ain't mad at you, i'm mad i picked up = pred 6
 R15 Dre: 1=1 (pred 6 miss) | 2=1 (pred 5 miss) | 3=7 (pred 5 miss) | 4=no grade, "more of a verse" (label wrong: call and answer story line reads as verse, not jerk chorus) | 5=5 (pred 4 hit) | 6=5 n o (pred 6 hit) | 7=6 (pred 3 miss) | 8=4 (pred 6 miss)
 R15 ACCURACY: 2/7. V1 NOT ready.
 R15 lessons: my "clever" lazy lines (i ain't even wanna come / blink real long) = 1: forced lazy jokes die, the lazy line has to be a real reaction. Simple melodic repeat chorus (up all night x2 + payoff) = 7. Plain confident dark trap line (they want my spot, can't find the door) = 6: I graded it as cliche, Dre doesn't. Soft hurt line (mad i picked up) = 4, not 6.
+# R16 predictions
+R16-1 [rage verse fast] they said calm down, i said i am calm, this just how i talk = pred 5
+R16-2 [melodic chorus slow] i been out all night, i been out all night, i ain't even tryna come home = pred 6
+R16-3 [dark trap verse normal] i don't need a plan, i just need a ride = pred 4
+R16-4 [emo verse fast] she said she miss me, i said that's crazy, you the one who left (overlap) = pred 5
+R16-5 [jerk verse fast] walk in this bitch, everybody look like they owe me = pred 5
+R16-6 [hood trap chorus normal] keep it pushin, keep it pushin, they ain't even in my way = pred 4
+R16-7 [melodic verse normal] i ain't textin back, i'm just lookin at it = pred 6
+R16-8 [dark trap verse fast] they want my spot, they gon have to wait in line = pred 4
