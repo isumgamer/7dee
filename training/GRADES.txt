@@ -49,3 +49,12 @@ R5-5 they ask where i been, i been out here, bitch, look | pred 4
 R5-6 size eighteen, i can't borrow your kicks | pred 6
 R5-7 my phone on one percent, still won't call back | pred 5
 # R5 Dre (item 3 sent as "11", read as 1/7): 1 = 7 (pred 6) | 2 = 5 (pred 4) | 3 = 1 (pred 3) | 4 = 7 (pred 2) | 5 = 5 (pred 4) | 6 = n,o, better: "size eighteen i cannot borrow ur kicks" (pred 6) | 7 = 1 (pred 5). 3 of 6 within 1 point (up from 1 of 6).
+# Round 6 predictions
+R6-1 i don't do calls, i do texts, i'm busy | pred 3
+R6-2 i ain't fall off, i just fell asleep | pred 6
+R6-3 walk in this bitch and i'm takin' the aux | pred 6
+R6-4 heart in the freezer, i'm savin' it for later | pred 5
+R6-5 i don't need a chain, my neck already heavy | pred 3
+R6-6 she said i'm too much, i said that's a size thing | pred 6
+R6-7 i don't chase, i delete, then i block | pred 4
+R6-8 cold as december, i don't need a jacket | pred 2
