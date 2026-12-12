@@ -61,8 +61,9 @@ async def send(msg, text, mode):
             bot_msgs.pop(k, None)
 
 async def ask(mode, msg, text):
-    key = (mode, msg.channel.id, msg.author.id)
-    memory[key].append({"role": "user", "content": text})
+    global ai
+    key_mem = (mode, msg.channel.id, msg.author.id)
+    memory[key_mem].append({"role": "user", "content": text})
     if mode == "battle":
         system = bars_system() + BATTLE_RULES
     else:
@@ -70,11 +71,24 @@ async def ask(mode, msg, text):
     async with msg.channel.typing():
         try:
             r = await ai.messages.create(model=MODEL, max_tokens=1500 if mode == "claude" else (450 if mode == "battle" else 700),
-                                         system=system, messages=list(memory[key]))
+                                         system=system, messages=list(memory[key_mem]))
             out = "".join(b.text for b in r.content if b.type == "text")
+        except anthropic.AuthenticationError as first:
+            key = os.getenv("ANTHROPIC_API_KEY", "")
+            try:  # some newer keys only work as a Bearer token
+                alt = anthropic.AsyncAnthropic(auth_token=key)
+                r = await alt.messages.create(model=MODEL, max_tokens=1500 if mode == "claude" else 700,
+                                              system=system, messages=list(memory[key_mem]))
+                ai = alt
+                out = "".join(b.text for b in r.content if b.type == "text")
+            except Exception as e:
+                print("AI error:", first, "| bearer:", e, flush=True)
+                memory[key_mem].pop()
+                await msg.reply(f"glitched: API key rejected both ways: {getattr(e, 'message', str(e))[:150]}", mention_author=False)
+                return
         except Exception as e:
             print("AI error:", e, flush=True)
-            memory[key].pop()
+            memory[key_mem].pop()
             why = str(e).lower()
             if isinstance(e, anthropic.AuthenticationError) or not os.getenv("ANTHROPIC_API_KEY"):
                 msg_txt = getattr(e, "message", str(e))[:180]
@@ -89,7 +103,7 @@ async def ask(mode, msg, text):
                 note = type(e).__name__
             await msg.reply(f"glitched: {note}", mention_author=False)
             return
-    memory[key].append({"role": "assistant", "content": out})
+    memory[key_mem].append({"role": "assistant", "content": out})
     await send(msg, out, mode)
 
 def log_line(kind, text):
