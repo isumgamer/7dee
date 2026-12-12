@@ -144,3 +144,4 @@ R14-5 [hood trap chorus normal] hold on, wait, o word? say it again | pred 6
 R14-6 [rage verse fast] i don't wanna fight, bitch, i'm too tired to run | pred 3
 R14-7 [emo chorus slow] i be laughin' all day, then i'm up all night | pred 6
 R14-8 [jerk chorus fast] dah shi crazy, dah shi crazy, she still callin' me baby | pred 4
+# R14 Dre: 1 = 6 (pred 5) | 2 = 1, n, o (pred 6) | 3: format rule: do NOT write cut off words. Write the full words and tag "(overlap)" so the delivery is mentioned, not spelled.
