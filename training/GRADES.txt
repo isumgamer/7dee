@@ -81,3 +81,5 @@ R8-5 cold, cold, i don't need a jacket | pred 6
 R8-6 who, who, who the fuck is you | pred 4
 R8-7 drip, drip, i just walked out the rain | pred 4
 R8-8 done, done, i ain't doin' it again | pred 3
+# R8 Dre (CHORUS): 1 = 7 (pred 5) | 2 = 1 (pred 6) | 3 = 1 (pred 3) | 4 = n,o fix "go, go, get the fuck off of mine" (pred 5) | 5 = 1 (pred 6) | 6 = 1 (pred 4) | 7 = 1 (pred 4) | 8 = 5, n "done twice depends" (pred 3)
+# Dre: also separate by GENRE. Next: label all of Dre's lyrics by genre / section / speed, match against these grades, then resume training.
