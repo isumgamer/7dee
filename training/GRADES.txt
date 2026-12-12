@@ -133,3 +133,14 @@ R13-5 [hood trap verse normal] i ain't got a car, but i still pull up | pred 6
 R13-6 [melodic verse normal] she want a date, i want a nap | pred 4
 R13-7 [emo verse slow] been through worse, this ain't even the worst | pred 6
 R13-8 [jerk chorus fast] hold on, wait, i ain't finish my plate | pred 3
+# R13 Dre: 1 = 7 FIRE (pred 6). Dre variants: "she said that she miss me, i said dah shi crazy" / "she said she miss me, o word? that's juh crazy" | 2 = 6, o (pred 5) | 3 = 7 (pred 6) | 4 = 5 (pred 6) | 5 "ain't got a car, still pull up" = 1 (pred 6) | 6 "she want a date, i want a nap" = 10/7 "could go crazy" (pred 4). Dre's continuation: "smokin exotic like we jus got out" | 7 = 7, n, o: better as overlapping FAST emo verse with cut off words: "been through the wors- this ain't even the wors- swear this life is a hearse, shi cannot rehearse" (pred 6) | 8 = 5 (pred 3). 5 of 8 within 1 point. First round over half.
+# LESSONS: plain contrast of what she wants vs what i want = top tier (date/nap). Cut off words (wors-) are a fast emo device. "dah shi", "juh", "o word?" = his spoken fillers.
+# Round 14 predictions
+R14-1 [melodic chorus normal] she want me to stay, i want me some sleep | pred 5
+R14-2 [jerk verse fast] i ain't even dressed up, this just what i had on | pred 6
+R14-3 [emo verse fast] i been tryna be fi- i been tryna be fine | pred 6
+R14-4 [melodic verse normal] she want the truth, i want the aux | pred 5
+R14-5 [hood trap chorus normal] hold on, wait, o word? say it again | pred 6
+R14-6 [rage verse fast] i don't wanna fight, bitch, i'm too tired to run | pred 3
+R14-7 [emo chorus slow] i be laughin' all day, then i'm up all night | pred 6
+R14-8 [jerk chorus fast] dah shi crazy, dah shi crazy, she still callin' me baby | pred 4
