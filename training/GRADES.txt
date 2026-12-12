@@ -1,4 +1,5 @@
 # Dreyy grading log. Scale 1 to 7 (7 = fire). Each line: date | item | Dre's grade or pick | Dre's why | Claude's predicted grade
+# SECTION TAGS (Dre, Dec 12): every grade belongs to a section + speed. Rounds 1 to 7 = VERSE, FAST (overlapping freestyle).
 # Rules learned:
 # - Freestyle: EVERY bar should be tough, 1:1 flow, double entendres here and there, interjections, catchy the whole way. (Dre, Dec 12)
 # - "i ain't lookin' behind" is wack for freestyle; "got my foot on the gas, bitch" is the strong half. (Dre, Dec 12)
