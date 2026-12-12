@@ -25,6 +25,13 @@ def bars_system():
     extra = "\n\nNEW KEEPS AND REJECTS FROM DREYY (newest last, follow them):\n" + "\n".join(log) if log else ""
     return read("BARS_BRAIN.txt") + extra
 
+BAR_CHANNEL = os.getenv("BAR_CHANNEL", "bar4bar")
+BATTLE_RULES = ("\n\nBAR FOR BAR BATTLE MODE: someone just dropped bars in the #bar4bar channel. Reply with ONLY your answer bars: same number of lines as theirs (2 to 4), "
+    "same syllable count per line and the same end sound as theirs, a little harder and funnier, built off their words. No intro, no explaining, no emojis, no dashes. "
+    "Last line dares them to go again. Never copy real artists' lyrics.")
+COOLDOWN = int(os.getenv("BATTLE_COOLDOWN", "15"))
+last_battle = {}
+
 memory = collections.defaultdict(lambda: collections.deque(maxlen=16))
 bot_msgs = {}  # bot message id -> mode, so replying to the bot keeps the same mode
 
@@ -56,10 +63,13 @@ async def send(msg, text, mode):
 async def ask(mode, msg, text):
     key = (mode, msg.channel.id, msg.author.id)
     memory[key].append({"role": "user", "content": text})
-    system = bars_system() if mode == "bars" else read("CLAUDE_BRAIN.txt")
+    if mode == "battle":
+        system = bars_system() + BATTLE_RULES
+    else:
+        system = bars_system() if mode == "bars" else read("CLAUDE_BRAIN.txt")
     async with msg.channel.typing():
         try:
-            r = await ai.messages.create(model=MODEL, max_tokens=1500 if mode == "claude" else 700,
+            r = await ai.messages.create(model=MODEL, max_tokens=1500 if mode == "claude" else (450 if mode == "battle" else 700),
                                          system=system, messages=list(memory[key]))
             out = "".join(b.text for b in r.content if b.type == "text")
         except Exception as e:
@@ -165,6 +175,13 @@ async def on_message(msg):
         mode = "bars"
     elif isinstance(msg.channel, discord.DMChannel) and is_owner(msg.author):
         mode = "claude"
+    if not mode and getattr(msg.channel, "name", "") == BAR_CHANNEL and len(msg.content.strip()) >= 8:
+        now = datetime.datetime.now().timestamp()
+        if now - last_battle.get(msg.author.id, 0) < COOLDOWN:
+            return
+        last_battle[msg.author.id] = now
+        await ask("battle", msg, msg.content.strip())
+        return
     if not mode:
         return
 
