@@ -162,3 +162,6 @@ R15-5 [hood trap verse fast] i don't do drama, i do naps (overlap) = pred 4
 R15-6 [emo verse fast] mama said call her, i said i'm finna, that was tuesday = pred 6
 R15-7 [dark trap verse normal] they want my spot, they can't even find the door = pred 3
 R15-8 [melodic verse slow] i ain't mad at you, i'm mad i picked up = pred 6
+R15 Dre: 1=1 (pred 6 miss) | 2=1 (pred 5 miss) | 3=7 (pred 5 miss) | 4=no grade, "more of a verse" (label wrong: call and answer story line reads as verse, not jerk chorus) | 5=5 (pred 4 hit) | 6=5 n o (pred 6 hit) | 7=6 (pred 3 miss) | 8=4 (pred 6 miss)
+R15 ACCURACY: 2/7. V1 NOT ready.
+R15 lessons: my "clever" lazy lines (i ain't even wanna come / blink real long) = 1: forced lazy jokes die, the lazy line has to be a real reaction. Simple melodic repeat chorus (up all night x2 + payoff) = 7. Plain confident dark trap line (they want my spot, can't find the door) = 6: I graded it as cliche, Dre doesn't. Soft hurt line (mad i picked up) = 4, not 6.
