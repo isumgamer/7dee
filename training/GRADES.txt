@@ -83,3 +83,12 @@ R8-7 drip, drip, i just walked out the rain | pred 4
 R8-8 done, done, i ain't doin' it again | pred 3
 # R8 Dre (CHORUS): 1 = 7 (pred 5) | 2 = 1 (pred 6) | 3 = 1 (pred 3) | 4 = n,o fix "go, go, get the fuck off of mine" (pred 5) | 5 = 1 (pred 6) | 6 = 1 (pred 4) | 7 = 1 (pred 4) | 8 = 5, n "done twice depends" (pred 3)
 # Dre: also separate by GENRE. Next: label all of Dre's lyrics by genre / section / speed, match against these grades, then resume training.
+# Round 9 = CHORUS by GENRE (anchor phrase style). Predictions
+R9-1 [jerk] okay, what? i ain't answer, she callin' me twice | pred 5
+R9-2 [jerk] okay, what? i just walked in with my hood on | pred 6
+R9-3 [melodic trap] i'm out the door, i ain't stayin' for the night | pred 6
+R9-4 [melodic trap] she text me "wyd", i said nothin', outside | pred 4
+R9-5 [emo] i been stuck in the cold, but the cold know my name | pred 4
+R9-6 [emo] i keep sayin' i'm good, i keep sayin' i'm fine | pred 6
+R9-7 [rage] on the gang, on my mama, i don't play | pred 3
+R9-8 [rage] back up, back up, this my side | pred 4
