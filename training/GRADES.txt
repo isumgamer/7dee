@@ -145,3 +145,4 @@ R14-6 [rage verse fast] i don't wanna fight, bitch, i'm too tired to run | pred 
 R14-7 [emo chorus slow] i be laughin' all day, then i'm up all night | pred 6
 R14-8 [jerk chorus fast] dah shi crazy, dah shi crazy, she still callin' me baby | pred 4
 # R14 Dre: 1 = 6 (pred 5) | 2 = 1, n, o (pred 6) | 3: format rule: do NOT write cut off words. Write the full words and tag "(overlap)" so the delivery is mentioned, not spelled.
+R14-3 [emo verse fast] i been tryna be fine, i been tryna be fine (overlap) = 7 (pred 6, hit). Dre alt: i be tryna be fine, i been tryna be fine (switch be/been = the flip)
