@@ -27,3 +27,4 @@ R3-5 lost the whole whip, now my legs gettin' miles | pred 5
 R3-6 they want a feature, i charge 'em a fee | pred 3
 R3-7 pull up in all black like i'm goin' to church | pred 5
 R3-8 i'm the type to say sorry and do it again | pred 6
+# R3 Dre: 1 = 7/7 (pred 4) | 2 = 4/7 (pred 3) | 3 = n (pred 6) | 4 = o: went from a 1 syllable rhyme (grind) to 2 (facetime) (pred 4)
