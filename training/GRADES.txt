@@ -42,10 +42,9 @@ R4-8 they say i changed, yeah, i changed my number | pred 6
 # KEEP (Dre's own follow up bar): same way that i treat green, i gotta lock it in da safe
 # Round 5 predictions
 R5-1 i'm too big for the booth, so i rap in the hall | pred 6
-R5-2 got a heart made of glass, so i keep it in the case | (anchor, already 7)
-R5-3 she wanna be my wifey, i can't even pay the wifi | pred 4
-R5-4 i keep my circle small like the hole in a donut | pred 3
-R5-5 i don't do clubs, i do kitchens, i cook | pred 2
-R5-6 they ask where i been, i been out here, bitch, look | pred 4
-R5-7 size eighteen, i can't borrow your kicks | pred 6
-R5-8 my phone on one percent, still won't call back | pred 5
+R5-2 she wanna be my wifey, i can't even pay the wifi | pred 4
+R5-3 i keep my circle small like the hole in a donut | pred 3
+R5-4 i don't do clubs, i do kitchens, i cook | pred 2
+R5-5 they ask where i been, i been out here, bitch, look | pred 4
+R5-6 size eighteen, i can't borrow your kicks | pred 6
+R5-7 my phone on one percent, still won't call back | pred 5
