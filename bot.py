@@ -1,4 +1,4 @@
-# 7Dee | Dreyy's Discord bot (77hxrtz)
+# 7Dee | Dreyy's Discord bot (Seven7 Underground)
 # Two modes, runs 24/7 in the cloud (no PC needed):
 #   BARS:   "7d <your bar or ask>"  -> bar for bar writing in Dreyy's style
 #   CLAUDE: "claude <anything>"     -> Claude as a personal assistant (owner only)
@@ -76,20 +76,20 @@ def log_line(kind, text):
         f.write(f"{stamp} | {kind} | {text}\n")
 
 
-RULES_TEXT = """**77HXRTZ // WEEKLY FREQUENCY BALLOT**
+RULES_TEXT = """**SEVEN7 UNDERGROUND // WEEKLY BALLOT**
 7 sins, 77 hearts broken.
 
 **How it works**
 Mon to Thu: drop ONE track in #submit-frequency (link or mp3 + title + producer).
 Fri: the 7D Council picks the top tracks.
 Sat to Sun: vote in #weekly-ballot.
-Sun 8 PM: voting closes. Winner gets uploaded to the 77hxrtz SoundCloud.
+Sun 8 PM: voting closes. Winner gets uploaded to the Seven7 Underground SoundCloud.
 
 **Rules**
 1. One submission a week. Mixed, decent quality.
 2. Credit the producer. Beat must be yours or leased.
 3. No self votes or alt accounts or you're out.
-4. Winner agrees 77hxrtz can post the song. You keep ownership."""
+4. Winner agrees Seven7 Underground can post the song. You keep ownership."""
 
 SINS = ["Wrath", "Envy", "Lust", "Greed", "Sloth", "Gluttony", "Pride"]
 
@@ -104,7 +104,7 @@ async def setup_server(msg):
     roles = {r.name: r for r in g.roles}
     async def role(name, color=None, hoist=False):
         if name in roles: return roles[name]
-        r = await g.create_role(name=name, colour=discord.Colour(color) if color else discord.Colour.default(), hoist=hoist, mentionable=(name == "Frequency"), reason="77hxrtz setup")
+        r = await g.create_role(name=name, colour=discord.Colour(color) if color else discord.Colour.default(), hoist=hoist, mentionable=(name == "Frequency"), reason="Seven7 Underground setup")
         roles[name] = r; made.append(f"role {name}"); return r
     council = await role("7D Council", 0xB3121B, hoist=True)
     for s in SINS: await role(s, 0x777777)
@@ -115,15 +115,15 @@ async def setup_server(msg):
     except Exception as e:
         print("role add failed:", e, flush=True)
 
-    cat = discord.utils.get(g.categories, name="77HXRTZ // BROADCAST")
+    cat = discord.utils.get(g.categories, name="SEVEN7 // BROADCAST")
     if cat is None:
-        cat = await g.create_category("77HXRTZ // BROADCAST", reason="77hxrtz setup"); made.append("category")
+        cat = await g.create_category("SEVEN7 // BROADCAST", reason="Seven7 Underground setup"); made.append("category")
     every = g.default_role
     read_only = {every: discord.PermissionOverwrite(send_messages=False, add_reactions=True),
                  council: discord.PermissionOverwrite(send_messages=True), me: discord.PermissionOverwrite(send_messages=True)}
     private = {every: discord.PermissionOverwrite(view_channel=False),
                council: discord.PermissionOverwrite(view_channel=True), me: discord.PermissionOverwrite(view_channel=True)}
-    plan = [("rules", read_only, 0, "how 77hxrtz works"),
+    plan = [("rules", read_only, 0, "how Seven7 Underground works"),
             ("submit-frequency", {}, 21600, "one track a week: link or mp3 + title + producer"),
             ("7d-listening-room", private, 0, "council only: pick the week's nominees"),
             ("weekly-ballot", read_only, 0, "vote Sat to Sun, closes Sun 8 PM"),
@@ -131,11 +131,11 @@ async def setup_server(msg):
     for name, ow, slow, topic in plan:
         ch = discord.utils.get(cat.text_channels, name=name)
         if ch is None:
-            ch = await g.create_text_channel(name, category=cat, overwrites=ow, slowmode_delay=slow, topic=topic, reason="77hxrtz setup")
+            ch = await g.create_text_channel(name, category=cat, overwrites=ow, slowmode_delay=slow, topic=topic, reason="Seven7 Underground setup")
             made.append(f"#{name}")
             if name == "rules":
                 await ch.send(RULES_TEXT)
-    await msg.reply("77hxrtz setup done. made: " + (", ".join(made) if made else "nothing new, it was already set up") +
+    await msg.reply("Seven7 Underground setup done. made: " + (", ".join(made) if made else "nothing new, it was already set up") +
                     "\nslowmode on #submit-frequency is 6h (Discord max). Turn Manage Roles back off for 7Dee if you want.", mention_author=False)
 
 @bot.event

@@ -10,7 +10,7 @@ WHAT IT DOES
 7d log              shows the last 20 keeps/rejects
 claude <anything>   Claude as your assistant, only you can use it
 DM the bot          also goes to Claude
-7d setup            builds the 77hxrtz channels + roles (needs Manage Channels + Manage Roles)
+7d setup            builds the Seven7 Underground channels + roles (needs Manage Channels + Manage Roles)
 reset               "7d reset" or "claude reset" clears that chat's memory
 Reply to any bot message to keep going in the same mode.
 
