@@ -14,3 +14,5 @@ R2-5 cold heart, i ain't even need ice | pred 4
 R2-6 broke as hell but my flow pay rent | pred 5
 R2-7 they talkin' 'bout me, i'm deaf to the lames | pred 2
 R2-8 seven deadly sins, i done did 'em all twice | pred 5
+# Round 2 Dre grades (Dec 12). Key: n = depends on the song, o = one or more words ruin the bar
+R2-1 0/7 (pred 5) | R2-2 7/7?? (pred 1, confirm) | R2-3 o (pred 4) | R2-4 7/7 (pred 6) | R2-5 n (pred 4) | R2-6 2/7 o (pred 5) | R2-7 o (pred 2) | R2-8 7/7 o, "sds" (pred 5)
