@@ -38,3 +38,14 @@ R4-5 got a heart made of glass, so i keep it in the case | pred 3
 R4-6 mama said be humble, i said mama, look at me | pred 4
 R4-7 i ain't late, i was just makin' an entrance | pred 6
 R4-8 they say i changed, yeah, i changed my number | pred 6
+# R4 Dre: 1 = n,o (pred 6) | 2 = 4 (pred 6) | 3 = 7 (pred 4) | 4 = 1 (pred 5) | 5 = 7 (pred 3) "can roll into: same way that i treat green i gotta lock it in da safe" | 6 = 5 (pred 4) "people slow to get it" | 7 = 1 (pred 6) | 8 = n,o (pred 6)
+# KEEP (Dre's own follow up bar): same way that i treat green, i gotta lock it in da safe
+# Round 5 predictions
+R5-1 i'm too big for the booth, so i rap in the hall | pred 6
+R5-2 got a heart made of glass, so i keep it in the case | (anchor, already 7)
+R5-3 she wanna be my wifey, i can't even pay the wifi | pred 4
+R5-4 i keep my circle small like the hole in a donut | pred 3
+R5-5 i don't do clubs, i do kitchens, i cook | pred 2
+R5-6 they ask where i been, i been out here, bitch, look | pred 4
+R5-7 size eighteen, i can't borrow your kicks | pred 6
+R5-8 my phone on one percent, still won't call back | pred 5
