@@ -38,7 +38,7 @@ bot = discord.Client(intents=intents)
 @bot.event
 async def on_ready():
     await bot.change_presence(activity=discord.Game("777 | 7d <bar>"))
-    print(f"7Dee online as {bot.user}")
+    print(f"7Dee online as {bot.user}", flush=True)
 
 def is_owner(user):
     return OWNER_ID and user.id == OWNER_ID
@@ -63,7 +63,7 @@ async def ask(mode, msg, text):
                                          system=system, messages=list(memory[key]))
             out = "".join(b.text for b in r.content if b.type == "text")
         except Exception as e:
-            print("AI error:", e)
+            print("AI error:", e, flush=True)
             memory[key].pop()
             await msg.reply("glitched, run it back in a sec", mention_author=False)
             return
@@ -74,6 +74,69 @@ def log_line(kind, text):
     stamp = datetime.date.today().isoformat()
     with open(LOG, "a", encoding="utf-8") as f:
         f.write(f"{stamp} | {kind} | {text}\n")
+
+
+RULES_TEXT = """**77HXRTZ // WEEKLY FREQUENCY BALLOT**
+7 sins, 77 hearts broken.
+
+**How it works**
+Mon to Thu: drop ONE track in #submit-frequency (link or mp3 + title + producer).
+Fri: the 7D Council picks the top tracks.
+Sat to Sun: vote in #weekly-ballot.
+Sun 8 PM: voting closes. Winner gets uploaded to the 77hxrtz SoundCloud.
+
+**Rules**
+1. One submission a week. Mixed, decent quality.
+2. Credit the producer. Beat must be yours or leased.
+3. No self votes or alt accounts or you're out.
+4. Winner agrees 77hxrtz can post the song. You keep ownership."""
+
+SINS = ["Wrath", "Envy", "Lust", "Greed", "Sloth", "Gluttony", "Pride"]
+
+async def setup_server(msg):
+    g = msg.guild
+    if g is None:
+        await msg.reply("run this in the server, not DMs"); return
+    me = g.me
+    if not (me.guild_permissions.manage_channels and me.guild_permissions.manage_roles):
+        await msg.reply("I need Manage Channels + Manage Roles. Server Settings > Roles > 7Dee > turn both on, then run 7d setup again."); return
+    made = []
+    roles = {r.name: r for r in g.roles}
+    async def role(name, color=None, hoist=False):
+        if name in roles: return roles[name]
+        r = await g.create_role(name=name, colour=discord.Colour(color) if color else discord.Colour.default(), hoist=hoist, mentionable=(name == "Frequency"), reason="77hxrtz setup")
+        roles[name] = r; made.append(f"role {name}"); return r
+    council = await role("7D Council", 0xB3121B, hoist=True)
+    for s in SINS: await role(s, 0x777777)
+    freq = await role("Frequency")
+    try:
+        owner = g.get_member(msg.author.id) or await g.fetch_member(msg.author.id)
+        if council not in owner.roles: await owner.add_roles(council, reason="owner is council")
+    except Exception as e:
+        print("role add failed:", e, flush=True)
+
+    cat = discord.utils.get(g.categories, name="77HXRTZ // BROADCAST")
+    if cat is None:
+        cat = await g.create_category("77HXRTZ // BROADCAST", reason="77hxrtz setup"); made.append("category")
+    every = g.default_role
+    read_only = {every: discord.PermissionOverwrite(send_messages=False, add_reactions=True),
+                 council: discord.PermissionOverwrite(send_messages=True), me: discord.PermissionOverwrite(send_messages=True)}
+    private = {every: discord.PermissionOverwrite(view_channel=False),
+               council: discord.PermissionOverwrite(view_channel=True), me: discord.PermissionOverwrite(view_channel=True)}
+    plan = [("rules", read_only, 0, "how 77hxrtz works"),
+            ("submit-frequency", {}, 21600, "one track a week: link or mp3 + title + producer"),
+            ("7d-listening-room", private, 0, "council only: pick the week's nominees"),
+            ("weekly-ballot", read_only, 0, "vote Sat to Sun, closes Sun 8 PM"),
+            ("77-drops", read_only, 0, "winners live on SoundCloud")]
+    for name, ow, slow, topic in plan:
+        ch = discord.utils.get(cat.text_channels, name=name)
+        if ch is None:
+            ch = await g.create_text_channel(name, category=cat, overwrites=ow, slowmode_delay=slow, topic=topic, reason="77hxrtz setup")
+            made.append(f"#{name}")
+            if name == "rules":
+                await ch.send(RULES_TEXT)
+    await msg.reply("77hxrtz setup done. made: " + (", ".join(made) if made else "nothing new, it was already set up") +
+                    "\nslowmode on #submit-frequency is 6h (Discord max). Turn Manage Roles back off for 7Dee if you want.", mention_author=False)
 
 @bot.event
 async def on_message(msg):
@@ -110,6 +173,13 @@ async def on_message(msg):
             log_line("KEEP", content[5:].strip()); await msg.add_reaction("✅"); return
         if low.startswith("reject "):
             log_line("REJECT", content[7:].strip()); await msg.add_reaction("❌"); return
+        if low == "setup":
+            try:
+                await setup_server(msg)
+            except Exception as e:
+                print("setup error:", e, flush=True)
+                await msg.reply(f"setup hit an error: {e}", mention_author=False)
+            return
         if low == "log":
             lines = read("style_log.txt").strip().splitlines()[-20:]
             await send(msg, "\n".join(lines) or "log is empty", "bars"); return
