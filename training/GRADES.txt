@@ -70,3 +70,4 @@ R7-5 i don't flex, i just stand there, i'm tall | pred 6
 R7-6 heart in the freezer, my ice in the cup | pred 4
 R7-7 pockets on a diet, but i'm eatin' the beat | pred 3
 R7-8 i ain't sayin' it twice, i ain't even say it once | pred 5
+# R7 Dre: 1 = n,o alt "don't argue with bitches, just leave em on read" (pred 6) | 2 = 7 (pred 4) | 3 = 7 (pred 6) | 4 = n,o alt "lost da whip, now we take buses like tour" (pred 2) | 5 = 1 (pred 6) | 6 = 7 (pred 4) | 7 = idea 7, execution 2 (pred 3) | 8 = n,o alt "i ain't sayin it twice, ain't een sayin it once" / "if i'm sayin it twice, i ain't sayin it once"

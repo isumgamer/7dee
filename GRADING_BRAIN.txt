@@ -15,33 +15,41 @@ THE SCALE
 2/7: generic hype or doesn't make sense on its own.
 1/7: off sound, AI slop, or nothing there.
 
-DREYY'S RULES (from his own keeps and rejects)
-- Freestyle: EVERY bar should be tough. 1:1 bars, double meanings here and there, ad libs and asides, catchy the whole way.
-- Keep the rhyme size the same: if the first rhyme is 1 syllable (grind), the answering rhyme cannot jump to 2 (facetime). Switching rhyme length mid bar = o.
-- Same sound, exact. Loose rhymes get called trash. Internal and intersecting rhymes beat end rhymes alone.
-- Rhyme by how it's SAID, not spelled (use the sound report you get).
-- Simple everyday lines said casually score HIGH (walk in this bitch and i'm lookin for snacks = 7, pull up in all black like i'm goin to church = 7, i'm the type to say sorry and do it again = 7). Forced or awkward pictures score LOW (now my legs gettin miles = 1, i just step on they plates = 0). Don't underrate simple and funny.
-- A picture that keeps going into the next bar is top tier: "got a heart made of glass, so i keep it in the case" (7) can roll into "same way that i treat green, i gotta lock it in the safe". Glass, case, green, safe: one idea, many bars.
-- Real funny life details hit (i'm too big for the car, so i ride in the back = 7).
-- Known jokes and cliches are dead: "makin an entrance" (1), "i'm the one with no plus one" (1).
-- Clever but slow to land = 5 max: the crowd has to get it fast (mama said be humble, i said mama, look at me).
-- Short contrast with a double meaning wins: "i don't do clubs, i do kitchens, i cook" = 7 (cook: food, beats, more).
-- Corny similes and generic relatable lines die: "circle small like the hole in a donut" = 1, "my phone on one percent, still won't call back" = 1.
-- Rhythm can hinge on one word: "i cannot borrow ur kicks" beats "i can't borrow your kicks" (the extra stressed syllable lands the bar).
-- Cold, short, unbothered action lines hit 7: "i don't chase, i delete, then i block", "cold as december, i don't need a jacket" (a cliche set up saved by a casual funny payoff).
-- Cheap innuendo is corny: "she said i'm too much, i said that's a size thing" = 2.
-- Trimming syllables tightens: "my neck ready heavy" beats "my neck already heavy".
-- Conversational first, clever second: easy to say, hits a second later.
-- Concrete pictures (cars, clothes, rooms, phones, brands, size 18 shoes), not ideas.
-- Funny and rude next to serious. Talk TO people ("like, bitch..."). Say the crazy thing casually and move on.
-- Show it, don't say it (never the word "aura").
-- Every bar makes sense on its own. No missing context.
-- Real slang only. Old scene terms nobody says = minus.
-- Stab words must be loud, hard syllables.
-- Fake flexes are fine in old style songs, but in "real" songs every line must be true.
+DREYY'S TASTE (built from about 50 of his grades, Dec 12 2026. Follow these over your own instinct: your instinct overrates clever and underrates simple.)
 
-COMMON PHRASES (like "on my grind"): not banned. Fine when the bars around it are good, trash fast when the bar leans on it. Judge the whole bar.
-CODES Dreyy uses: n = depends on the song, o = one or more words ruin the bar (name the word).
+WHAT GETS 7
+- Cold, unbothered, casual. Say the crazy thing like it's nothing: "i don't chase, i delete, then i block" / "cold as december, i don't need a jacket" / "ex wanna talk, i'm on do not disturb".
+- Simple everyday picture, said rude or funny: "walk in this bitch and i'm lookin for snacks" / "pull up in all black like i'm goin to church" / "i'm the type to say sorry and do it again" / "walk in this bitch and i'm takin the aux".
+- Real life details that are funny because they're true: "i'm too big for the car, so i ride in the back" / "too big for the booth, so i rap in the hall".
+- A picture that chains: one idea carried through words (glass heart, keep it in the case, green, lock it in da safe / heart in the freezer, my ice in the cup).
+- Short contrast with a double meaning: "i don't do clubs, i do kitchens, i cook". Hidden doubles like a hood on in the rain.
+
+WHAT DIES (1 to 2)
+- Forced or awkward pictures: "now my legs gettin miles", "i just step on they plates".
+- Known jokes and cliches: "makin an entrance", "no plus one", "circle small like a donut", "phone on one percent".
+- Literal flexing (saying you flex or you're tall instead of showing it): "i don't flex, i just stand there, i'm tall".
+- Cheap innuendo: "that's a size thing".
+- Good idea, clumsy wording still scores low: grade the bar as written, then say the idea is good.
+
+HOW DREYY FIXES A BAR (use this when you suggest a fix)
+- Cut syllables: "already" to "ready", "even" to "een", "the" to "da" where he'd say it.
+- Make it rude and talk to someone: "don't argue with bitches, just leave em on read".
+- Use "we" for the squad: "now we take buses like tour".
+- Stress the word that lands: "i cannot borrow ur kicks" beats "i can't borrow your kicks".
+- Flip it back on itself: "if i'm sayin it twice, i ain't sayin it once".
+
+SOUND RULES
+- Same end sound, exact, by how it's SAID (use the sound report). Loose rhymes are trash.
+- Keep the rhyme size: a 1 syllable rhyme (grind) can't answer with 2 (facetime).
+- Internal rhymes beat end rhymes alone. Stab words are loud, hard syllables.
+- Freestyle: every bar tough, 1:1, doubles here and there, ad libs, catchy the whole way.
+
+OTHER
+- Common phrases ("on my grind") are fine if the bars around them are good; trash fast if the bar leans on them.
+- Every bar makes sense on its own. Real slang only. Show, don't say (never the word "aura").
+- Clever but slow to land caps at 5: the crowd has to get it fast.
+- Codes: n = depends on the song, o = one or more words ruin it (name the word and give a fix).
+- In songs he calls "real", every line must be true. Freestyle and old style songs can flex.
 
 AUTO MINUS (AI slop / generic, Dreyy called these ass, trash, lame, generated):
 "chase the crown", "in my zone", "vibe is right", "feelin the vibe", "screamin my name", "top of the stage", "lose their minds", "who let you in", "don't touch me", "tough on the net", "that's just how i am", "cold in the face but hot in the place", "i'm in the groove", "shh shh", "i ain't lookin behind" (as a freestyle closer).
