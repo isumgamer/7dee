@@ -146,3 +146,19 @@ R14-7 [emo chorus slow] i be laughin' all day, then i'm up all night | pred 6
 R14-8 [jerk chorus fast] dah shi crazy, dah shi crazy, she still callin' me baby | pred 4
 # R14 Dre: 1 = 6 (pred 5) | 2 = 1, n, o (pred 6) | 3: format rule: do NOT write cut off words. Write the full words and tag "(overlap)" so the delivery is mentioned, not spelled.
 R14-3 [emo verse fast] i been tryna be fine, i been tryna be fine (overlap) = 7 (pred 6, hit). Dre alt: i be tryna be fine, i been tryna be fine (switch be/been = the flip)
+R14-4 = 5 (pred 5, hit)
+R14-5 [hood trap chorus] hold on, wait, o word? say it again = 3 n o (pred 6, miss). Stacked fillers with no picture = weak.
+R14-6 [rage verse fast] i don't wanna fight, bitch, i'm too tired to run = 7 (pred 3, miss). Lazy/tired honesty + rude = 7, like date/nap.
+R14-7 = 7 (pred 6, hit)
+R14-8 [jerk chorus] = 4 n o (pred 4, hit). Dre alt: dah shi crazy, dah shi crazy, shawty playin games, i leveled up, i ain't cha baby (repeat tag then a story line that pays it off)
+R14 ACCURACY: 5/8 within 1 (R13 was 5/8)
+
+# R15 (V1 checkpoint) predictions
+R15-1 [rage verse fast] walk in this bitch, i ain't even wanna come = pred 6
+R15-2 [emo verse slow] i ain't sleep in three days, i just blink real long = pred 5
+R15-3 [melodic chorus normal] i be up all night, she be up all night, we ain't even on the phone = pred 5
+R15-4 [jerk chorus fast] she said come outside, i said i ain't got my shoes on = pred 4
+R15-5 [hood trap verse fast] i don't do drama, i do naps (overlap) = pred 4
+R15-6 [emo verse fast] mama said call her, i said i'm finna, that was tuesday = pred 6
+R15-7 [dark trap verse normal] they want my spot, they can't even find the door = pred 3
+R15-8 [melodic verse slow] i ain't mad at you, i'm mad i picked up = pred 6
