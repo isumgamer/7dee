@@ -71,13 +71,13 @@ async def ask(mode, msg, text):
         system = bars_system() if mode == "bars" else read("CLAUDE_BRAIN.txt")
     async with msg.channel.typing():
         try:
-            r = await ai.messages.create(model=MODEL, max_tokens=1500 if mode == "claude" else (450 if mode == "battle" else 700),
+            r = await ai.messages.create(model=MODEL, max_tokens=8000, output_config={"effort": "medium" if mode == "claude" else "low"},
                                          system=system, messages=list(memory[key_mem]))
             out = "".join(b.text for b in r.content if b.type == "text")
         except anthropic.AuthenticationError as first:
             try:  # some newer keys only work as a Bearer token
                 alt = anthropic.AsyncAnthropic(auth_token=API_KEY)
-                r = await alt.messages.create(model=MODEL, max_tokens=1500 if mode == "claude" else 700,
+                r = await alt.messages.create(model=MODEL, max_tokens=8000, output_config={"effort": "medium" if mode == "claude" else "low"},
                                               system=system, messages=list(memory[key_mem]))
                 ai = alt
                 out = "".join(b.text for b in r.content if b.type == "text")
