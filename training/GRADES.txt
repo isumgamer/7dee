@@ -1,0 +1,16 @@
+# Dreyy grading log. Scale 1 to 7 (7 = fire). Each line: date | item | Dre's grade or pick | Dre's why | Claude's predicted grade
+# Rules learned:
+# - Freestyle: EVERY bar should be tough, 1:1 flow, double entendres here and there, interjections, catchy the whole way. (Dre, Dec 12)
+# - "i ain't lookin' behind" is wack for freestyle; "got my foot on the gas, bitch" is the strong half. (Dre, Dec 12)
+2026-12-12 | A walk in this bitch and i'm actin' a fool / B drop in the crib and i'm crashin' the pool | A | signature opener | -
+2026-12-12 | A cops at the door and i'm hidin' my face / B yeah, the party was dead till i came to the place | NONE | both weak | -
+2026-12-12 | A run to the car and i'm out of their sight / B got my foot on the gas, bitch, i ain't lookin' behind | B (first half only) | "ain't lookin behind" wack in freestyle | -
+# Round 2 predictions (hidden from Dre until graded)
+R2-1 size eighteen, i don't walk, i just step on they plates | pred 5
+R2-2 i been on my grind, i ain't stoppin' for nothin | pred 1
+R2-3 walk in this bitch, yeah, the room go quiet | pred 4
+R2-4 she want a ring, so i gave her a call | pred 6
+R2-5 cold heart, i ain't even need ice | pred 4
+R2-6 broke as hell but my flow pay rent | pred 5
+R2-7 they talkin' 'bout me, i'm deaf to the lames | pred 2
+R2-8 seven deadly sins, i done did 'em all twice | pred 5
