@@ -92,3 +92,13 @@ R9-5 [emo] i been stuck in the cold, but the cold know my name | pred 4
 R9-6 [emo] i keep sayin' i'm good, i keep sayin' i'm fine | pred 6
 R9-7 [rage] on the gang, on my mama, i don't play | pred 3
 R9-8 [rage] back up, back up, this my side | pred 4
+# R9 Dre (CHORUS by genre): 1 jerk = 5 (pred 5) | 2 jerk = 1 (pred 6) | 3 melodic = 3 (pred 6) | 4 melodic = n,o fix "i said nothing, bitch, outsideeee" (pred 4) | 5 emo = n,o fixes "i been stuck in the cold, swear the cold know my name" / "...swear that bitch know my name" (pred 4) | 6 emo = 7 (pred 6) | 7 rage = 5 (pred 3) | 8 rage = 2 (pred 4)
+# Round 10 = BRIDGE + SLOW / MID VERSE. Predictions
+R10-1 [emo bridge] they ask why i don't call, i don't got nothin' to say | pred 5
+R10-2 [emo bridge] i been fine, i been fine, swear i been fine | pred 4
+R10-3 [melodic bridge] if you leave, leave the door how you found it | pred 6
+R10-4 [melodic bridge] i ain't mad, i'm just tired, bitch, i'm tired | pred 5
+R10-5 [jerk verse mid] new fit, old me, still the same nigga | pred 3
+R10-6 [jerk verse mid] i don't dance, i just bounce when the beat hit | pred 5
+R10-7 [melodic verse slow] she want me home, i want me gone | pred 5
+R10-8 [melodic verse slow] i'd text you back but my thumbs on vacation | pred 4
