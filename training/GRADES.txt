@@ -58,3 +58,4 @@ R6-5 i don't need a chain, my neck already heavy | pred 3
 R6-6 she said i'm too much, i said that's a size thing | pred 6
 R6-7 i don't chase, i delete, then i block | pred 4
 R6-8 cold as december, i don't need a jacket | pred 2
+# R6 Dre: 1 = 1, n, o (pred 3) | 2 = 5, n (pred 6) | 3 = 7 (pred 6) | 4 = n, o (pred 5). Dre's better versions: "heart locked in the freezer, bitch, i'm savin it for later" / "heart in the freezer, we save it for later"
