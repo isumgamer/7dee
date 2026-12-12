@@ -102,3 +102,13 @@ R10-5 [jerk verse mid] new fit, old me, still the same nigga | pred 3
 R10-6 [jerk verse mid] i don't dance, i just bounce when the beat hit | pred 5
 R10-7 [melodic verse slow] she want me home, i want me gone | pred 5
 R10-8 [melodic verse slow] i'd text you back but my thumbs on vacation | pred 4
+# R10 Dre: 1 emo bridge = 1 (pred 5) | 2 emo bridge = 6, better "i been, i'll be fine, stg i'm alright" (pred 4) | 3 melodic bridge = 7 (pred 6) | 4 melodic bridge = 5 (pred 5) | 5 jerk verse = unsure | 6 = unsure, "mid is confusing" (use fast / normal / slow) | 7 melodic slow = 6 (pred 5) | 8 = 6, n, o fix "my thumb on vacation" (pred 4). 3 of 6 within 1.
+# Round 11 predictions (speeds now: fast / normal / slow)
+R11-1 [rage chorus fast] go, go, go, i don't stop at the light | pred 3
+R11-2 [rage verse fast] i'm in the pit, bitch, i'm pushin' you back | pred 5
+R11-3 [emo chorus slow] i been, i'll be fine, i don't need you to call | pred 5
+R11-4 [emo verse slow] mama prayin' for me, i'm prayin' i don't fold | pred 4
+R11-5 [melodic chorus normal] she said come over, i said where you at | pred 5
+R11-6 [melodic verse normal] she like my hoodie, she ain't givin' it back | pred 6
+R11-7 [hood trap verse normal] cold in the bando, the heat don't work | pred 3
+R11-8 [hood trap chorus normal] hold on, wait, she callin' my phone | pred 4
