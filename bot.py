@@ -77,7 +77,8 @@ async def ask(mode, msg, text):
             memory[key].pop()
             why = str(e).lower()
             if isinstance(e, anthropic.AuthenticationError) or not os.getenv("ANTHROPIC_API_KEY"):
-                note = "API key missing or wrong (Railway > Variables > ANTHROPIC_API_KEY)"
+                msg_txt = getattr(e, "message", str(e))[:180]
+                note = "API key rejected: " + msg_txt
             elif "credit" in why or "billing" in why:
                 note = "out of API credits (console.anthropic.com > Billing)"
             elif isinstance(e, anthropic.NotFoundError) or "model" in why:
