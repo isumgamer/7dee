@@ -4,6 +4,7 @@
 #   CLAUDE: "claude <anything>"     -> Claude as a personal assistant (owner only)
 # Owner only: "7d keep <bar>", "7d reject <bar> | why", "7d log", "7d reset", "claude reset"
 import os, re, collections, datetime, discord, anthropic
+import rhyme
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -65,19 +66,24 @@ async def ask(mode, msg, text):
     global ai
     key_mem = (mode, msg.channel.id, msg.author.id)
     memory[key_mem].append({"role": "user", "content": text})
-    if mode == "battle" or (mode == "bars" and getattr(msg.channel, "name", "") == BAR_CHANNEL):
+    if mode == "grade":
+        log = read("style_log.txt").strip().splitlines()[-60:]
+        system = read("GRADING_BRAIN.txt") + ("\n\nNEWER GRADES FROM DREYY (newest last, follow them):\n" + "\n".join(log) if log else "")
+        memory[key_mem].clear()
+        memory[key_mem].append({"role": "user", "content": f"Grade these bars:\n{text}\n\nSOUND REPORT (computed, by how it's said):\n{rhyme.report(text)}"})
+    elif mode == "battle" or (mode == "bars" and getattr(msg.channel, "name", "") == BAR_CHANNEL):
         system = bars_system() + BATTLE_RULES
     else:
         system = bars_system() if mode == "bars" else read("CLAUDE_BRAIN.txt")
     async with msg.channel.typing():
         try:
-            r = await ai.messages.create(model=MODEL, max_tokens=8000, output_config={"effort": "medium" if mode == "claude" else "low"},
+            r = await ai.messages.create(model=MODEL, max_tokens=8000, output_config={"effort": "medium" if mode in ("claude", "grade") else "low"},
                                          system=system, messages=list(memory[key_mem]))
             out = "".join(b.text for b in r.content if b.type == "text")
         except anthropic.AuthenticationError as first:
             try:  # some newer keys only work as a Bearer token
                 alt = anthropic.AsyncAnthropic(auth_token=API_KEY)
-                r = await alt.messages.create(model=MODEL, max_tokens=8000, output_config={"effort": "medium" if mode == "claude" else "low"},
+                r = await alt.messages.create(model=MODEL, max_tokens=8000, output_config={"effort": "medium" if mode in ("claude", "grade") else "low"},
                                               system=system, messages=list(memory[key_mem]))
                 ai = alt
                 out = "".join(b.text for b in r.content if b.type == "text")
@@ -203,10 +209,20 @@ async def on_message(msg):
     # who can use what
     if mode == "claude" and not is_owner(msg.author):
         return
-    if mode == "bars" and not (BARS_FOR_EVERYONE or is_owner(msg.author)):
-        return
 
     low = content.lower()
+    if mode == "bars" and low.startswith("grade"):  # anyone can get bars graded
+        bars = content[5:].strip(" :")
+        if not bars and msg.reference:
+            try:
+                ref = await msg.channel.fetch_message(msg.reference.message_id); bars = ref.content
+            except Exception:
+                pass
+        if not bars:
+            await msg.reply("7d grade <your bar>, or reply to a bar with 7d grade", mention_author=False); return
+        await ask("grade", msg, bars); return
+    if mode == "bars" and not (BARS_FOR_EVERYONE or is_owner(msg.author)):
+        return
     if low == "reset":
         memory[(mode, msg.channel.id, msg.author.id)].clear()
         await msg.reply("clean slate.", mention_author=False)
@@ -214,6 +230,9 @@ async def on_message(msg):
     if mode == "bars" and is_owner(msg.author):
         if low.startswith("keep "):
             log_line("KEEP", content[5:].strip()); await msg.add_reaction("✅"); return
+        m = re.match(r"rate\s+([1-7])\s*(?:/7)?\s+(.+)", low, re.S)
+        if m:
+            log_line(f"GRADE {m.group(1)}/7", content[content.lower().find(m.group(2)):].strip()); await msg.add_reaction("✅"); return
         if low.startswith("reject "):
             log_line("REJECT", content[7:].strip()); await msg.add_reaction("❌"); return
         if low == "setup":
