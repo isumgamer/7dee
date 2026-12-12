@@ -62,6 +62,14 @@ async def send(msg, text, mode):
         for k in list(bot_msgs)[:1000]:
             bot_msgs.pop(k, None)
 
+def with_lyrics(system):
+    """Dre's songs go first as a cached block so they cost almost nothing after the first call."""
+    lyr = read("lyrics/DRE_LYRICS.txt")
+    if not lyr:
+        return system
+    return [{"type": "text", "text": lyr, "cache_control": {"type": "ephemeral", "ttl": "1h"}},
+            {"type": "text", "text": system}]
+
 async def ask(mode, msg, text):
     global ai
     key_mem = (mode, msg.channel.id, msg.author.id)
@@ -75,6 +83,8 @@ async def ask(mode, msg, text):
         system = bars_system() + BATTLE_RULES
     else:
         system = bars_system() if mode == "bars" else read("CLAUDE_BRAIN.txt")
+    if mode in ("bars", "battle", "grade"):
+        system = with_lyrics(system)
     async with msg.channel.typing():
         try:
             r = await ai.messages.create(model=MODEL, max_tokens=8000, output_config={"effort": "medium" if mode in ("claude", "grade") else "low"},
