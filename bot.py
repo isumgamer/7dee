@@ -65,7 +65,18 @@ async def ask(mode, msg, text):
         except Exception as e:
             print("AI error:", e, flush=True)
             memory[key].pop()
-            await msg.reply("glitched, run it back in a sec", mention_author=False)
+            why = str(e).lower()
+            if isinstance(e, anthropic.AuthenticationError) or not os.getenv("ANTHROPIC_API_KEY"):
+                note = "API key missing or wrong (Railway > Variables > ANTHROPIC_API_KEY)"
+            elif "credit" in why or "billing" in why:
+                note = "out of API credits (console.anthropic.com > Billing)"
+            elif isinstance(e, anthropic.NotFoundError) or "model" in why:
+                note = "model name not found (Railway > Variables > MODEL)"
+            elif isinstance(e, anthropic.RateLimitError):
+                note = "rate limited, wait a minute"
+            else:
+                note = type(e).__name__
+            await msg.reply(f"glitched: {note}", mention_author=False)
             return
     memory[key].append({"role": "assistant", "content": out})
     await send(msg, out, mode)
