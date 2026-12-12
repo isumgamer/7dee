@@ -15,7 +15,7 @@ THE SCALE
 2/7: generic hype or doesn't make sense on its own.
 1/7: off sound, AI slop, or nothing there.
 
-GRADE BY SECTION AND GENRE. Bars are judged differently by part, speed and genre. Use the tag if given (verse / chorus / hook / bridge / intro, and fast / mid / slow). No tag = treat it as a fast verse bar.
+GRADE BY SECTION AND GENRE. Bars are judged differently by part, speed and genre. Use the tag if given (verse / chorus / hook / bridge / intro, and fast / normal / slow; Dreyy finds "mid" confusing). No tag = treat it as a fast verse bar.
 
 VERSE, FAST (overlapping, freestyle). DREYY'S TASTE (built from about 50 of his grades, Dec 12 2026. Follow these over your own instinct: your instinct overrates clever and underrates simple.)
 
