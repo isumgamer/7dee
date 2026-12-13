@@ -93,6 +93,13 @@ def too_close(out):
             _KNOWN |= shingles(l)
     return any(s in _KNOWN and "walk in this bitch" not in s for s in shingles(out))
 
+SONG_RULES = ("\n\nFULL SONG MODE: they asked for a whole song, so write the whole thing. Use what they gave (topic, genre, mood, beat, bpm, a line to build on). "
+    "If they gave nothing, pick a genre from Dreyy's lane (melodic trap, emo, rage, jerk, hood trap, dark trap) and a real everyday topic. "
+    "Structure with plain labels on their own line: Chorus, Verse 1, Chorus, Verse 2, Bridge, Chorus (add Intro or a Hook if it fits; never label anything pre-hook). "
+    "Chorus: one anchor phrase repeated, about 11 syllables a line, then a line that pays it off, same every time it comes back. Verses: 12 to 16 bars, end rhymes on the exact same vowel sound as said, "
+    "switch the flow every 4 to 8 bars, open verse 1 with 'walk in this bitch' when it fits. Everything from the taste rules applies: early turns, real pictures, said not built, no cliches. "
+    "Every line new, never copied. First line is a short title in lowercase, then the song. No notes, no emojis, no dashes.\n")
+
 async def ask(mode, msg, text):
     global ai
     key_mem = (mode, msg.channel.id, msg.author.id)
@@ -102,21 +109,25 @@ async def ask(mode, msg, text):
         system = read("GRADING_BRAIN.txt") + ("\n\nNEWER GRADES FROM DREYY (newest last, follow them):\n" + "\n".join(log) if log else "")
         memory[key_mem].clear()
         memory[key_mem].append({"role": "user", "content": f"Grade these bars:\n{text}\n\nSOUND REPORT (computed, by how it's said):\n{rhyme.report(text)}"})
+    elif mode == "song":
+        system = bars_system() + SONG_RULES
+        memory[key_mem].clear()
+        memory[key_mem].append({"role": "user", "content": "Write a full song. " + (text or "Your pick.")})
     elif mode == "battle" or (mode == "bars" and is_cypher(msg.channel)):
         system = bars_system() + BATTLE_RULES
     else:
         system = bars_system() if mode == "bars" else read("CLAUDE_BRAIN.txt")
-    if mode in ("bars", "battle", "grade"):
+    if mode in ("bars", "battle", "grade", "song"):
         system = with_lyrics(system + PRIVACY)
     async with msg.channel.typing():
         try:
-            r = await ai.messages.create(model=MODEL, max_tokens=8000, output_config={"effort": "medium" if mode in ("claude", "grade") else "low"},
+            r = await ai.messages.create(model=MODEL, max_tokens=8000, output_config={"effort": "medium" if mode in ("claude", "grade", "song") else "low"},
                                          system=system, messages=list(memory[key_mem]))
             out = "".join(b.text for b in r.content if b.type == "text")
         except anthropic.AuthenticationError as first:
             try:  # some newer keys only work as a Bearer token
                 alt = anthropic.AsyncAnthropic(auth_token=API_KEY)
-                r = await alt.messages.create(model=MODEL, max_tokens=8000, output_config={"effort": "medium" if mode in ("claude", "grade") else "low"},
+                r = await alt.messages.create(model=MODEL, max_tokens=8000, output_config={"effort": "medium" if mode in ("claude", "grade", "song") else "low"},
                                               system=system, messages=list(memory[key_mem]))
                 ai = alt
                 out = "".join(b.text for b in r.content if b.type == "text")
@@ -254,6 +265,8 @@ async def on_message(msg):
         return
 
     low = content.lower()
+    if mode == "bars" and (low == "song" or low.startswith("song ")):  # anyone can ask for a full song
+        await ask("song", msg, content[4:].strip(" :")); return
     if mode == "bars" and low.startswith("grade"):  # anyone can get bars graded
         bars = content[5:].strip(" :")
         if not bars and msg.reference:
