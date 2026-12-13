@@ -258,15 +258,38 @@ only your own bars. nothing about people's looks or lives.
 bars dropped here get saved to help train 7Dee.
 help train it: react 🔥 or 🗑️ on 7Dee's bars, reply to one with "7d fix <better version>", or "7d rate 1 to 7 <bar>"."""
 
-FAQ_TEXT = """**SEVEN7 UNDERGROUND // FAQ**
-**what is this?** underground revival. we're all sinners here.
-**how do i use the bot?** start with "7d". "7d grade <bar>" gets you a score out of 7.
-**how do i get in the cypher?** #7dcypher, 2 bars a turn. "7d cypher on" if you want tags.
-**stuck on a verse?** hit the button in #📝writers-block. you get a private room, just you and 7Dee, to practice.
-**how does my song get on the page?** weekly ballot, it's all in #rules.
-**beats?** yours or leased, and credit the producer.
-**can i help train 7Dee?** yes. react 🔥 or 🗑️ on its bars, reply "7d fix <better version>", or "7d rate 1 to 7 <bar>". Dreyy checks it all before 7Dee learns from it.
-**who runs it?** Dreyy."""
+FAQ_TEXT = """# SEVEN7 UNDERGROUND
+-# underground revival. we're all sinners here.
+
+## 7dcypher
+2 bars a turn in {cypher}. 7Dee leaves blanks, you fill them in your own words.
+**7d cypher on** get tagged to freestyle
+**7d cypher off** stop the tags
+
+## 📝 writer's block
+stuck? hit the button in {wb}. you get a private room, just you and 7Dee.
+
+## grade your bars
+**7d grade <your bar>** score out of 7, plus one fix
+
+## train 7Dee
+react 🔥 or 🗑️ on its bars
+**7d fix <better version>** reply to one of its bars
+**7d rate 1 to 7 <bar>** grade a bar
+-# Dreyy checks everything before 7Dee learns from it.
+
+## your song on the page
+weekly ballot, it's all in {rules}.
+beats are yours or leased. credit the producer.
+
+-# run by Dreyy"""
+
+def faq_text(g):
+    def ref(pred, fallback):
+        c = discord.utils.find(pred, g.text_channels)
+        return c.mention if c else fallback
+    return FAQ_TEXT.format(cypher=ref(is_cypher, "#7dcypher"), wb=ref(lambda c: "writers-block" in c.name, "#📝writers-block"),
+                           rules=ref(lambda c: c.name == "rules", "#rules"))
 
 ANNOUNCE_TEXT = """**7Dee is live.**
 cypher runs in #7dcypher, 2 bars a turn. "7d grade <bar>" for a score. questions go in #faq."""
@@ -406,18 +429,11 @@ async def auto_setup(g, made):
     council = discord.utils.get(g.roles, name="7D Council")
     if council: read_only[council] = discord.PermissionOverwrite(send_messages=True)
     cat = discord.utils.get(g.categories, name="SEVEN7 // BROADCAST")
-    for name, text, topic in (("announcements", ANNOUNCE_TEXT, "news only"), ("faq", FAQ_TEXT, "how Seven7 Underground works")):
-        ch = discord.utils.get(g.text_channels, name=name)
-        if ch is None:
-            ch = await g.create_text_channel(name, category=cat, overwrites=read_only, topic=topic, reason="Seven7 Underground setup")
-            made.append(f"#{name}")
-            await ch.send(text)
-        elif name == "faq":
-            async for m in ch.history(limit=10, oldest_first=True):
-                if m.author == me and "FAQ" in m.content:
-                    if m.content != text:
-                        await m.edit(content=text)
-                    break
+    ch = discord.utils.get(g.text_channels, name="announcements")
+    if ch is None:
+        ch = await g.create_text_channel("announcements", category=cat, overwrites=read_only, topic="news only", reason="Seven7 Underground setup")
+        made.append("#announcements")
+        await ch.send(ANNOUNCE_TEXT)
     bar = next((c for c in g.text_channels if is_cypher(c)), None)
     if bar and bar.name != BAR_CHANNEL and "bar4bar" in bar.name:
         try:
@@ -451,6 +467,19 @@ async def auto_setup(g, made):
         await setup_writers_block(g, made)
     except Exception as e:
         print("writers block setup failed:", e, flush=True)
+    text = faq_text(g)
+    faq = discord.utils.get(g.text_channels, name="faq")
+    if faq is None:
+        faq = await g.create_text_channel("faq", category=cat, overwrites=read_only, topic="how Seven7 Underground works", reason="Seven7 Underground setup")
+        made.append("#faq")
+    mine = [m async for m in faq.history(limit=20, oldest_first=True) if m.author == me]
+    if not any(m.content == text for m in mine):
+        for m in mine:
+            try: await m.delete()
+            except Exception: pass
+        await faq.send(file=discord.File(os.path.join(DIR, "assets", "crown_banner.png")))
+        await faq.send(text, allowed_mentions=discord.AllowedMentions.none())
+        made.append("#faq refreshed")
 
 
 # ---------- writer's block cypher + artist posts (run in the cloud, PC can be off) ----------
