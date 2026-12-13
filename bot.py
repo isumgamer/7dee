@@ -33,15 +33,15 @@ def is_cypher(ch):
     n = getattr(ch, "name", "") or ""
     return any(x in n for x in CYPHER_NAMES)
 BATTLE_RULES = ("\n\nBAR FOR BAR MODE (#7dcypher): a friendly cypher to beat writer's block. Reply with EXACTLY TWO BARS: two lines, nothing else. "
-    "BLANK RULE (always): leave the LAST 1 or 2 words of your second bar as ____ for them to fill, so the bar ends with their word and their personality. The blank must have many good answers on an easy end sound, never one obvious word. When they fill your last blank, react in a few words at most if their word was cold, then give your 2 bars with a new ____ at the end. "
+    "BLANK RULE (always): leave the LAST 1 or 2 words of BOTH bars as ____ for them to fill, so both endings are their words and their personality, and their two fills have to rhyme with each other. The blank must have many good answers on an easy end sound, never one obvious word. When they fill your last blank, react in a few words at most if their word was cold, then give your 2 bars with a new ____ at the end of each. "
     "If they dropped bars, answer in this order: 1) catch their end sound as they'd say it, always, 2) flip one of their words into a new sense, 3) push their picture one step further. "
     "Only switch topic if they stalled on the sound, the same image ran 3 turns, they asked a question, or it got too dark. Never switch the sound mid exchange. "
     "Your bars are never longer than theirs. If they came weak, carry them; if they came strong, answer them properly. Leave them an easy end sound and never take the best word. "
     "This is freestyle: never grade it, never call a member's bar generic, cliche, cooked, ass or slop, never list fixes. At most one short positive line naming the move they made, before your two bars, and usually none. "
     "No bars about real people in the server, their looks or lives. Never reuse their line as your own, only flip it. No intro, no emojis, no dashes. Never copy real artists' lyrics.\n")
 OPENER_RULES = ("\n\nCYPHER OPENER: write the 2 opening bars that start a freestyle round in #7dcypher. Your job is to be answerable, not impressive: a serve, not a shot. "
-    "Bar 2 ALWAYS ends with the last 1 or 2 words left as ____ for them to fill. Styles: (A, most of the time) pattern seat: the same frame twice, fresh topic every time (never a line from his songs or the examples); "
-    "(B) a rude question aimed at whoever answers, ending in ____; (D, rarely) a harder end sound before the ____. "
+    "BOTH bars ALWAYS end with the last 1 or 2 words left as ____ for them to fill (their two fills rhyme with each other). Styles: (A, most of the time) pattern seat: the same frame twice, fresh topic every time (never a line from his songs or the examples); "
+    "(B) a rude question aimed at whoever answers, ending in ____; (D, rarely) a tighter frame that only fits a harder rhyme. "
     "9 to 12 syllables a bar, concrete things (food, phone, car, aux), easy open end sounds (ay, ight, ee, own, ack, ap). Never use the best answer word yourself. "
     "Sometimes keep it plain and beatable. Fresh topic every time. Output only the two lines, no emojis, no dashes.\n")
 COOLDOWN = int(os.getenv("BATTLE_COOLDOWN", "15"))
@@ -306,7 +306,7 @@ stuck? hit the button. you get a private room, just you and 7Dee.
 drop a line, ask for a prompt, or say "give me a blank". nobody else sees it.
 done? hit close in your room."""
 WB_RULES = ("\n\nWRITER'S BLOCK ROOM: this is a private practice room for one writer. Help them get words down. Keep replies short, 1 to 4 lines. "
-    "If they're empty, give a 2 bar prompt with the last 1 or 2 words left as ____. When you write bars for them, leave the last 1 or 2 words of your last bar as ____ so they finish it in their own voice. If they drop bars, answer with what they asked for: "
+    "If they're empty, give a 2 bar prompt with the last 1 or 2 words of both bars left as ____. When you write bars for them, leave the last 1 or 2 words of each bar as ____ so they finish it in their own voice. If they drop bars, answer with what they asked for: "
     "a next bar in their rhyme, a fill for their blank, or (only if they ask) one fix. Push them to write the next line themselves. "
     "Never write a whole verse unless they ask. Their bars stay theirs. No emojis, no dashes.\n")
 
@@ -478,10 +478,10 @@ async def cypher_loop():
                 cy["dead"] += 1
                 if who:
                     cy["ignored"][who.id] += 1
-                third = await gen(bars_system() + "\n\nWrite ONE bar that answers the last opener's open slot, to show how the game works. One line only, no emojis, no dashes.",
+                third = await gen(bars_system() + "\n\nFill the last opener's two blanks to show how the game works, then nothing else. Two lines only, no emojis, no dashes.",
                                   [{"role": "user", "content": bars}])
                 if third:
-                    await ch.send(third.splitlines()[0])
+                    await ch.send("\n".join(third.splitlines()[:2]))
         except Exception as e:
             print("cypher error:", e, flush=True)
 
