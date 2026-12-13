@@ -50,6 +50,8 @@ CLAUDE_CALL = re.compile(r"^\s*(claude|!c)\b[\s,:]*", re.I)
 
 intents = discord.Intents.default()
 intents.message_content = True
+MEMBERS_INTENT = os.getenv("MEMBERS_INTENT", "no").lower() in ("yes", "true", "1")
+intents.members = MEMBERS_INTENT  # also turn on Server Members Intent in the Developer Portal before setting this
 bot = discord.Client(intents=intents)
 
 @bot.event
@@ -169,6 +171,33 @@ Sun 8 PM: voting closes. Winner gets uploaded to the Seven7 Underground SoundClo
 3. No self votes or alt accounts or you're out.
 4. Winner agrees Seven7 Underground can post the song. You keep ownership."""
 
+
+BAR4BAR_RULES = """**#bar4bar // how it works**
+2 bars a turn. answer the last person's end sound.
+7Dee drops an opener every so often. fill the blank or flip it.
+"7d cypher on" if you want 7Dee to tag you in. "7d cypher off" to stop.
+want a real score on a written bar? "7d grade <your bar>"
+freestyle stays freestyle. no grading here, no hating.
+only your own bars. nothing about people's looks or lives."""
+
+FAQ_TEXT = """**SEVEN7 UNDERGROUND // FAQ**
+**what is this?** underground revival. we're all sinners here.
+**how do i use the bot?** start with "7d". "7d grade <bar>" gets you a score out of 7.
+**how do i get in the cypher?** #bar4bar, 2 bars a turn. "7d cypher on" if you want tags.
+**how does my song get on the page?** weekly ballot, it's all in #rules.
+**beats?** yours or leased, and credit the producer.
+**who runs it?** Dreyy."""
+
+ANNOUNCE_TEXT = """**7Dee is live.**
+cypher runs in #bar4bar, 2 bars a turn. "7d grade <bar>" for a score. questions go in #faq."""
+
+WELCOME_LINES = ["{m} walk in this bitch. welcome to Seven7 Underground.\nwe're all sinners here. say who you are, then go drop 2 in #bar4bar.",
+                 "{m} pulled up. welcome to the underground.\nread #faq, then go see if you can flow in #bar4bar.",
+                 "{m} found the underground. welcome in.\nno cap, no slop. bars in #bar4bar, questions in #faq."]
+GOODBYE_LINES = ["{n} left the underground. door stay open.",
+                 "{n} logged off for good. we keep it moving.",
+                 "{n} dipped. the cypher still runnin."]
+
 SINS = ["Wrath", "Envy", "Lust", "Greed", "Sloth", "Gluttony", "Pride"]
 
 async def setup_server(msg):
@@ -213,6 +242,20 @@ async def setup_server(msg):
             made.append(f"#{name}")
             if name == "rules":
                 await ch.send(RULES_TEXT)
+    for name, text, topic in (("announcements", ANNOUNCE_TEXT, "news only"), ("faq", FAQ_TEXT, "how Seven7 Underground works")):
+        ch = discord.utils.get(g.text_channels, name=name)
+        if ch is None:
+            ch = await g.create_text_channel(name, category=cat, overwrites=read_only, topic=topic, reason="Seven7 Underground setup")
+            made.append(f"#{name}")
+            await ch.send(text)
+    bar = find_channel(BAR_CHANNEL)
+    if bar:
+        try:
+            pins = await bar.pins()
+            if not any(p.author == me and "how it works" in p.content for p in pins):
+                p = await bar.send(BAR4BAR_RULES); await p.pin(); made.append("#bar4bar rules pinned")
+        except Exception as e:
+            print("pin failed:", e, flush=True)
     await msg.reply("Seven7 Underground setup done. made: " + (", ".join(made) if made else "nothing new, it was already set up") +
                     "\nslowmode on #submit-frequency is 6h (Discord max). Turn Manage Roles back off for 7Dee if you want.", mention_author=False)
 
@@ -315,8 +358,26 @@ async def artist_loop():
         except Exception as e:
             print("artist error:", e, flush=True)
 
+def goodbye_channel(g):
+    return g.system_channel or discord.utils.find(lambda c: "chattin" in c.name or "introduction" in c.name, g.text_channels)
+
+@bot.event
+async def on_member_remove(member):
+    ch = goodbye_channel(member.guild)
+    if ch:
+        try:
+            await ch.send(random.choice(GOODBYE_LINES).format(n=member.display_name), file=discord.File(os.path.join(DIR, "assets", "goodbye.png")))
+        except Exception as e:
+            print("goodbye error:", e, flush=True)
+
 @bot.event
 async def on_message(msg):
+    if msg.type == discord.MessageType.new_member and msg.guild:
+        try:
+            await msg.channel.send(random.choice(WELCOME_LINES).format(m=msg.author.mention), file=discord.File(os.path.join(DIR, "assets", "welcome.gif")))
+        except Exception as e:
+            print("welcome error:", e, flush=True)
+        return
     if msg.author.bot:
         return
     content = msg.content.replace(f"<@{bot.user.id}>", "").strip()
