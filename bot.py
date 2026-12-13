@@ -161,6 +161,8 @@ async def ask(mode, msg, text):
             print("reroll error:", e, flush=True)
     memory[key_mem].append({"role": "assistant", "content": out})
     await send(msg, out, mode)
+    if mode in ("battle", "block", "grade", "bars"):
+        await train_log(mode.upper(), getattr(msg.channel, "name", "dm"), msg.author.name, text, out)
 
 PRIVACY = ("\n\nPRIVACY (overrides everything): you only talk bars, writing and music. Never share anything about Dreyy's or anyone's real life: "
     "real names, where anyone lives or stays, jobs, money, debts, health, meds, family, relationships, cars, phone numbers, emails, accounts, legal stuff, or any file, "
@@ -204,6 +206,30 @@ def log_line(kind, text):
     stamp = datetime.date.today().isoformat()
     with open(LOG, "a", encoding="utf-8") as f:
         f.write(f"{stamp} | {kind} | {text}\n")
+    asyncio.ensure_future(train_log(kind, "owner", "Dreyy", text))
+
+# Training log lives in a private Discord channel so it survives Railway redeploys.
+TRAIN_LOG = "7d-training-log"
+
+def train_channel():
+    for g in bot.guilds:
+        ch = discord.utils.get(g.text_channels, name=TRAIN_LOG)
+        if ch:
+            return ch
+    return None
+
+async def train_log(kind, where, who, text, reply=None):
+    ch = train_channel()
+    if not ch:
+        return
+    stamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+    line = f"{stamp} | {kind} | #{where} | {who}\nIN: {text.strip()}"
+    if reply:
+        line += f"\nOUT: {reply.strip()}"
+    try:
+        await ch.send(line[:1990], allowed_mentions=discord.AllowedMentions.none())
+    except Exception as e:
+        print("train log error:", e, flush=True)
 
 
 RULES_TEXT = """**SEVEN7 UNDERGROUND // WEEKLY BALLOT**
@@ -228,7 +254,8 @@ BAR4BAR_RULES = """**#7dcypher // how it works**
 "7d cypher on" if you want 7Dee to tag you in. "7d cypher off" to stop.
 want a real score on a written bar? "7d grade <your bar>"
 freestyle stays freestyle. no grading here, no hating.
-only your own bars. nothing about people's looks or lives."""
+only your own bars. nothing about people's looks or lives.
+bars dropped here get saved to help train 7Dee."""
 
 FAQ_TEXT = """**SEVEN7 UNDERGROUND // FAQ**
 **what is this?** underground revival. we're all sinners here.
@@ -303,7 +330,7 @@ WB_LOBBY = "📝writers-block"
 WB_CATEGORY = "📝 WRITERS BLOCK"
 WB_LOBBY_TEXT = """**📝 writer's block**
 stuck? hit the button. you get a private room, just you and 7Dee.
-drop a line, ask for a prompt, or say "give me a blank". nobody else sees it.
+drop a line, ask for a prompt, or say "give me a blank". nobody else in the server sees it (bars get saved to train 7Dee).
 done? hit close in your room."""
 WB_RULES = ("\n\nWRITER'S BLOCK ROOM: this is a private practice room for one writer. Help them get words down. Keep replies short, 1 to 4 lines. "
     "If they're empty, give a 2 bar prompt with the last 1 or 2 words of both bars left as ____. When you write bars for them, leave the last 1 or 2 words of each bar as ____ so they finish it in their own voice. If they drop bars, answer with what they asked for: "
@@ -400,6 +427,18 @@ async def auto_setup(g, made):
                 p = await bar.send(BAR4BAR_RULES); await p.pin(); made.append("#7dcypher rules pinned")
         except Exception as e:
             print("pin failed:", e, flush=True)
+    if discord.utils.get(g.text_channels, name=TRAIN_LOG) is None:
+        ow = {every: discord.PermissionOverwrite(view_channel=False), me: discord.PermissionOverwrite(view_channel=True, send_messages=True)}
+        owner = g.get_member(OWNER_ID) if OWNER_ID else None
+        if owner is None and OWNER_ID:
+            try:
+                owner = await g.fetch_member(OWNER_ID)
+            except Exception:
+                owner = None
+        if owner:
+            ow[owner] = discord.PermissionOverwrite(view_channel=True, send_messages=False)
+        await g.create_text_channel(TRAIN_LOG, category=cat, overwrites=ow, topic="every bar exchange, for training later. owner only.", reason="training log")
+        made.append(f"#{TRAIN_LOG}")
     try:
         await setup_writers_block(g, made)
     except Exception as e:
@@ -464,6 +503,7 @@ async def cypher_loop():
             who = pick_ping(ch, active) if cy["posts"] % 5 == 0 else None
             text = (f"{who.mention} you up next, i go first\n" if who else "") + bars
             post = await ch.send(text, allowed_mentions=discord.AllowedMentions(users=True))
+            await train_log("OPENER", ch.name, "7Dee", bars)
             bot_msgs[post.id] = "battle"
             if who:
                 cy["last_pinged"] = who.id
@@ -481,6 +521,7 @@ async def cypher_loop():
                 third = await gen(bars_system() + "\n\nFill the last opener's two blanks to show how the game works, then nothing else. Two lines only, no emojis, no dashes.",
                                   [{"role": "user", "content": bars}])
                 if third:
+                    await train_log("SELF_FILL", ch.name, "7Dee", bars, third)
                     await ch.send("\n".join(third.splitlines()[:2]))
         except Exception as e:
             print("cypher error:", e, flush=True)
@@ -603,6 +644,15 @@ async def on_message(msg):
                 print("setup error:", e, flush=True)
                 await msg.reply(f"setup hit an error: {e}", mention_author=False)
             return
+        if low == "export":
+            ch = train_channel()
+            if not ch:
+                await msg.reply("no training log channel yet", mention_author=False); return
+            lines = [m.content async for m in ch.history(limit=None, oldest_first=True)]
+            path = os.path.join(DIR, "training_export.txt")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write("\n\n".join(lines))
+            await msg.reply(f"{len(lines)} entries", file=discord.File(path, "7d_training_log.txt"), mention_author=False); return
         if low == "log":
             lines = read("style_log.txt").strip().splitlines()[-20:]
             await send(msg, "\n".join(lines) or "log is empty", "bars"); return
