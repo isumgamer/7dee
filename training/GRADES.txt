@@ -174,3 +174,7 @@ R16-5 [jerk verse fast] walk in this bitch, everybody look like they owe me = pr
 R16-6 [hood trap chorus normal] keep it pushin, keep it pushin, they ain't even in my way = pred 4
 R16-7 [melodic verse normal] i ain't textin back, i'm just lookin at it = pred 6
 R16-8 [dark trap verse fast] they want my spot, they gon have to wait in line = pred 4
+
+# Dec 12: other AI's retro tag pass received (111 items: 37 hit, 45 fix, 26 kill, 3 unscored; top classes DEAD_END 19, RUINED_WORD 19). Source checks OK: R17-1 Tiffany (trimmed "okay, what?"), R17-3/R17-7 real rejects in style log, R17-5 Careless.
+# R17 (v2 format, all tagged [verse fast]) key: 1 Tiffany real=hit | 2 fresh "cold pizza / blowing up my phone"=hit 5-7 | 3 reject "flooded the room"=kill FORCED_IMAGE | 4 anchor R5-3 donut=kill | 5 Careless real=hit | 6 anchor R13-6 date/nap=hit | 7 reject "she shy now she twerk wit it"=kill DEAD_END | 8 fresh "saw the light"=2-4 VAGUE+CLICHE
+# Caveat: Dre saw the key when pasting, and knows his own lines, so R17 is not blind. Use it for the 2 fresh bars; redo blind later.
