@@ -255,7 +255,8 @@ BAR4BAR_RULES = """**#7dcypher // how it works**
 want a real score on a written bar? "7d grade <your bar>"
 freestyle stays freestyle. no grading here, no hating.
 only your own bars. nothing about people's looks or lives.
-bars dropped here get saved to help train 7Dee."""
+bars dropped here get saved to help train 7Dee.
+help train it: react 🔥 or 🗑️ on 7Dee's bars, reply to one with "7d fix <better version>", or "7d rate 1 to 7 <bar>"."""
 
 FAQ_TEXT = """**SEVEN7 UNDERGROUND // FAQ**
 **what is this?** underground revival. we're all sinners here.
@@ -264,6 +265,7 @@ FAQ_TEXT = """**SEVEN7 UNDERGROUND // FAQ**
 **stuck on a verse?** hit the button in #📝writers-block. you get a private room, just you and 7Dee, to practice.
 **how does my song get on the page?** weekly ballot, it's all in #rules.
 **beats?** yours or leased, and credit the producer.
+**can i help train 7Dee?** yes. react 🔥 or 🗑️ on its bars, reply "7d fix <better version>", or "7d rate 1 to 7 <bar>". Dreyy checks it all before 7Dee learns from it.
 **who runs it?** Dreyy."""
 
 ANNOUNCE_TEXT = """**7Dee is live.**
@@ -410,6 +412,12 @@ async def auto_setup(g, made):
             ch = await g.create_text_channel(name, category=cat, overwrites=read_only, topic=topic, reason="Seven7 Underground setup")
             made.append(f"#{name}")
             await ch.send(text)
+        elif name == "faq":
+            async for m in ch.history(limit=10, oldest_first=True):
+                if m.author == me and "FAQ" in m.content:
+                    if m.content != text:
+                        await m.edit(content=text)
+                    break
     bar = next((c for c in g.text_channels if is_cypher(c)), None)
     if bar and bar.name != BAR_CHANNEL and "bar4bar" in bar.name:
         try:
@@ -547,6 +555,25 @@ async def artist_loop():
         except Exception as e:
             print("artist error:", e, flush=True)
 
+VOTES = {"🔥": "UP", "🗑️": "DOWN", "🗑": "DOWN"}
+
+@bot.event
+async def on_raw_reaction_add(p):
+    if p.user_id == bot.user.id:
+        return
+    kind = VOTES.get(str(p.emoji))
+    if not kind:
+        return
+    try:
+        ch = bot.get_channel(p.channel_id) or await bot.fetch_channel(p.channel_id)
+        m = await ch.fetch_message(p.message_id)
+        if m.author.id != bot.user.id:
+            return
+        who = p.member.name if p.member else str(p.user_id)
+        await train_log(f"COMMUNITY_VOTE {kind} (pending)", getattr(ch, "name", "dm"), who, m.content)
+    except Exception as e:
+        print("vote log error:", e, flush=True)
+
 def goodbye_channel(g):
     return g.system_channel or discord.utils.find(lambda c: "chattin" in c.name or "introduction" in c.name, g.text_channels)
 
@@ -613,6 +640,18 @@ async def on_message(msg):
         return
     if mode == "bars" and is_owner(msg.author) and low in ("cypher pause", "cypher resume"):
         cy["paused"] = low.endswith("pause"); await msg.add_reaction("✅"); return
+    m = re.match(r"rate\s+([1-7])\s*(?:/7)?\s+(.+)", low, re.S)
+    if mode == "bars" and m and not is_owner(msg.author):  # community grade: saved as pending, not applied until Dreyy confirms
+        await train_log(f"COMMUNITY_RATE {m.group(1)}/7 (pending)", getattr(msg.channel, "name", "dm"), msg.author.name, content[content.lower().find(m.group(2)):].strip())
+        await msg.add_reaction("📝"); return
+    if mode == "bars" and low.startswith("fix ") and msg.reference and msg.reference.message_id in bot_msgs:
+        try:
+            ref = await msg.channel.fetch_message(msg.reference.message_id)
+            await train_log("COMMUNITY_FIX (pending)", getattr(msg.channel, "name", "dm"), msg.author.name, ref.content, content[4:].strip())
+            await msg.add_reaction("📝")
+        except Exception as e:
+            print("fix log error:", e, flush=True)
+        return
     if mode == "bars" and low.startswith("grade"):  # anyone can get bars graded
         bars = content[5:].strip(" :")
         if not bars and msg.reference:
