@@ -261,8 +261,18 @@ help train it: react 🔥 or 🗑️ on 7Dee's bars, reply to one with "7d fix <
 FAQ_TEXT = """# SEVEN7 UNDERGROUND
 -# underground revival. we're all sinners here.
 
+## meet 7Dee
+7Dee is the server's rap bot. it writes bars **with** you, not for you.
+no setup, just type in {cypher}. say you drop:
+> walk in the store with my hood on, it's late
+7Dee answers with 2 bars and leaves the last words blank:
+> they lookin at me like i owe em ____
+> i just want a snack, i ain't tryna ____
+you fill the blanks, it goes again. that's the whole game.
+-# every command below starts with 7d and a space.
+
 ## 7dcypher
-2 bars a turn in {cypher}. 7Dee leaves blanks, you fill them in your own words.
+2 bars a turn in {cypher}. anybody can jump in.
 **7d cypher on** get tagged to freestyle
 **7d cypher off** stop the tags
 
