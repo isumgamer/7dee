@@ -278,7 +278,9 @@ async def on_message(msg):
             await msg.reply("7d grade <your bar>, or reply to a bar with 7d grade", mention_author=False); return
         await ask("grade", msg, bars); return
     if mode == "bars" and not (BARS_FOR_EVERYONE or is_owner(msg.author)):
-        return
+        if is_cypher(msg.channel) and content:  # everyone can go bar for bar in the cypher, even with @7Dee
+            await ask("battle", msg, content); return
+        await msg.reply("pull up to the cypher channel and drop a bar, or 7d grade <bar> / 7d song", mention_author=False); return
     if low == "reset":
         memory[(mode, msg.channel.id, msg.author.id)].clear()
         await msg.reply("clean slate.", mention_author=False)
