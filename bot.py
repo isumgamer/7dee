@@ -248,7 +248,8 @@ Sun 8 PM: voting closes. Winner gets uploaded to the Seven7 Underground SoundClo
 4. Winner agrees Seven7 Underground can post the song. You keep ownership."""
 
 
-BAR4BAR_RULES = """**#7dcypher // how it works**
+BAR4BAR_RULES = """## 𝟕𝐝𝐜𝐲𝐩𝐡𝐞𝐫 ✞
+-# how it works
 2 bars a turn. answer the last person's end sound.
 7Dee drops an opener every so often. fill the blank or flip it.
 "7d cypher on" if you want 7Dee to tag you in. "7d cypher off" to stop.
@@ -258,7 +259,7 @@ only your own bars. nothing about people's looks or lives.
 bars dropped here get saved to help train 7Dee.
 help train it: react 🔥 or 🗑️ on 7Dee's bars, reply to one with "7d fix <better version>", or "7d rate 1 to 7 <bar>"."""
 
-FAQ_TEXT = """# SEVEN7 UNDERGROUND
+FAQ_TEXT = """# Seven7 Underground ✞
 -# underground revival. we're all sinners here.
 
 ## meet 7Dee
@@ -294,14 +295,32 @@ beats are yours or leased. credit the producer.
 
 -# run by Dreyy"""
 
+def fancy(t):
+    """Discord-safe bold serif letters, like the server name."""
+    out = []
+    for ch in t:
+        if "A" <= ch <= "Z": out.append(chr(0x1D400 + ord(ch) - 65))
+        elif "a" <= ch <= "z": out.append(chr(0x1D41A + ord(ch) - 97))
+        elif "0" <= ch <= "9": out.append(chr(0x1D7CE + ord(ch) - 48))
+        else: out.append(ch)
+    return "".join(out)
+
+def fancy_headers(text):
+    """Turn every # / ## title line into the server's font, leave links and commands alone."""
+    lines = []
+    for l in text.splitlines():
+        m = re.match(r"^(#{1,3} )(.*)$", l)
+        lines.append(m.group(1) + fancy(m.group(2)) if m and "{" not in m.group(2) else l)
+    return "\n".join(lines)
+
 def faq_text(g):
     def ref(pred, fallback):
         c = discord.utils.find(pred, g.text_channels)
         return c.mention if c else fallback
-    return FAQ_TEXT.format(cypher=ref(is_cypher, "#7dcypher"), wb=ref(lambda c: "writers-block" in c.name, "#📝writers-block"),
+    return fancy_headers(FAQ_TEXT).format(cypher=ref(is_cypher, "#7dcypher"), wb=ref(lambda c: "writers-block" in c.name, "#📝writers-block"),
                            rules=ref(lambda c: c.name == "rules", "#rules"))
 
-ANNOUNCE_TEXT = """**7Dee is live.**
+ANNOUNCE_TEXT = """## 𝟕𝐃𝐞𝐞 𝐢𝐬 𝐥𝐢𝐯𝐞 ✞
 cypher runs in #7dcypher, 2 bars a turn. "7d grade <bar>" for a score. questions go in #faq."""
 
 WELCOME_LINES = ["{m} walk in this bitch. welcome to Seven7 Underground.\nwe're all sinners here. say who you are, then go drop 2 in #7dcypher.",
@@ -363,7 +382,7 @@ async def setup_server(msg):
 # ---------- writer's block: private practice rooms, like tickets ----------
 WB_LOBBY = "📝writers-block"
 WB_CATEGORY = "📝 WRITERS BLOCK"
-WB_LOBBY_TEXT = """**📝 writer's block**
+WB_LOBBY_TEXT = """## 📝 𝐰𝐫𝐢𝐭𝐞𝐫'𝐬 𝐛𝐥𝐨𝐜𝐤
 stuck? hit the button. you get a private room, just you and 7Dee.
 drop a line, ask for a prompt, or say "give me a blank". nobody else in the server sees it (bars get saved to train 7Dee).
 done? hit close in your room."""
@@ -431,6 +450,12 @@ async def setup_writers_block(g, made):
             reason="writer's block lobby")
         made.append(f"#{WB_LOBBY}")
         await lobby.send(WB_LOBBY_TEXT, view=WBOpen(), file=discord.File(os.path.join(DIR, "assets", "crown_banner.png")))
+    else:
+        async for m in lobby.history(limit=10, oldest_first=True):
+            if m.author == me and "block" in m.content:
+                if m.content != WB_LOBBY_TEXT:
+                    await m.edit(content=WB_LOBBY_TEXT, view=WBOpen())
+                break
 
 async def auto_setup(g, made):
     me = g.me
@@ -453,7 +478,7 @@ async def auto_setup(g, made):
     if bar:
         try:
             pins = await bar.pins()
-            old = [p for p in pins if p.author == me and "how it works" in p.content]
+            old = [p for p in pins if p.author == me and ("how it works" in p.content)]
             if old:
                 if old[0].content != BAR4BAR_RULES:
                     await old[0].edit(content=BAR4BAR_RULES)
