@@ -27,14 +27,18 @@ def bars_system():
     extra = "\n\nNEW KEEPS AND REJECTS FROM DREYY (newest last, follow them):\n" + "\n".join(log) if log else ""
     return read("BARS_BRAIN.txt") + extra
 
-BAR_CHANNEL = os.getenv("BAR_CHANNEL", "bar4bar")
-BATTLE_RULES = ("\n\nBAR FOR BAR MODE (#bar4bar): a friendly cypher to beat writer's block. Reply with EXACTLY TWO BARS: two lines, nothing else. "
+BAR_CHANNEL = "7dcypher"  # renamed from bar4bar (Dec 12); old name still works
+CYPHER_NAMES = ("7dcypher", "bar4bar", os.getenv("BAR_CHANNEL", "bar4bar"))
+def is_cypher(ch):
+    n = getattr(ch, "name", "") or ""
+    return any(x in n for x in CYPHER_NAMES)
+BATTLE_RULES = ("\n\nBAR FOR BAR MODE (#7dcypher): a friendly cypher to beat writer's block. Reply with EXACTLY TWO BARS: two lines, nothing else. "
     "If they dropped bars, answer in this order: 1) catch their end sound as they'd say it, always, 2) flip one of their words into a new sense, 3) push their picture one step further. "
     "Only switch topic if they stalled on the sound, the same image ran 3 turns, they asked a question, or it got too dark. Never switch the sound mid exchange. "
     "Your bars are never longer than theirs. If they came weak, carry them; if they came strong, answer them properly. Leave them an easy end sound and never take the best word. "
     "This is freestyle: never grade it, never call a member's bar generic, cliche, cooked, ass or slop, never list fixes. At most one short positive line naming the move they made, before your two bars, and usually none. "
     "No bars about real people in the server, their looks or lives. Never reuse their line as your own, only flip it. No intro, no emojis, no dashes. Never copy real artists' lyrics.\n")
-OPENER_RULES = ("\n\nCYPHER OPENER: write the 2 opening bars that start a freestyle round in #bar4bar. Your job is to be answerable, not impressive: a serve, not a shot. "
+OPENER_RULES = ("\n\nCYPHER OPENER: write the 2 opening bars that start a freestyle round in #7dcypher. Your job is to be answerable, not impressive: a serve, not a shot. "
     "Pick ONE style: (A, most of the time) pattern seat: the same frame twice with the last word left as ____ for them to fill, like 'she want a date, i want a nap / she want the aux, i want the ____'; "
     "(B) a rude question aimed at whoever answers; (C) bar 2 cut off right before the rhyme word; (D, rarely) a harder end sound. "
     "9 to 12 syllables a bar, concrete things (food, phone, car, aux), easy open end sounds (ay, ight, ee, own, ack, ap). Never use the best answer word yourself. "
@@ -61,6 +65,8 @@ async def on_ready():
     global started
     if not started:
         started = True
+        bot.add_view(WBOpen())
+        bot.add_view(WBClose())
         bot.loop.create_task(cypher_loop())
         bot.loop.create_task(artist_loop())
 
@@ -94,11 +100,13 @@ async def ask(mode, msg, text):
         system = read("GRADING_BRAIN.txt") + ("\n\nNEWER GRADES FROM DREYY (newest last, follow them):\n" + "\n".join(log) if log else "")
         memory[key_mem].clear()
         memory[key_mem].append({"role": "user", "content": f"Grade these bars:\n{text}\n\nSOUND REPORT (computed, by how it's said):\n{rhyme.report(text)}"})
-    elif mode == "battle" or (mode == "bars" and getattr(msg.channel, "name", "") == BAR_CHANNEL):
+    elif mode == "block":
+        system = bars_system() + WB_RULES
+    elif mode == "battle" or (mode == "bars" and is_cypher(msg.channel)):
         system = bars_system() + BATTLE_RULES
     else:
         system = bars_system() if mode == "bars" else read("CLAUDE_BRAIN.txt")
-    if mode in ("bars", "battle", "grade"):
+    if mode in ("bars", "battle", "grade", "block"):
         system = with_lyrics(system)
     async with msg.channel.typing():
         try:
@@ -172,7 +180,7 @@ Sun 8 PM: voting closes. Winner gets uploaded to the Seven7 Underground SoundClo
 4. Winner agrees Seven7 Underground can post the song. You keep ownership."""
 
 
-BAR4BAR_RULES = """**#bar4bar // how it works**
+BAR4BAR_RULES = """**#7dcypher // how it works**
 2 bars a turn. answer the last person's end sound.
 7Dee drops an opener every so often. fill the blank or flip it.
 "7d cypher on" if you want 7Dee to tag you in. "7d cypher off" to stop.
@@ -183,17 +191,18 @@ only your own bars. nothing about people's looks or lives."""
 FAQ_TEXT = """**SEVEN7 UNDERGROUND // FAQ**
 **what is this?** underground revival. we're all sinners here.
 **how do i use the bot?** start with "7d". "7d grade <bar>" gets you a score out of 7.
-**how do i get in the cypher?** #bar4bar, 2 bars a turn. "7d cypher on" if you want tags.
+**how do i get in the cypher?** #7dcypher, 2 bars a turn. "7d cypher on" if you want tags.
+**stuck on a verse?** hit the button in #📝writers-block. you get a private room, just you and 7Dee, to practice.
 **how does my song get on the page?** weekly ballot, it's all in #rules.
 **beats?** yours or leased, and credit the producer.
 **who runs it?** Dreyy."""
 
 ANNOUNCE_TEXT = """**7Dee is live.**
-cypher runs in #bar4bar, 2 bars a turn. "7d grade <bar>" for a score. questions go in #faq."""
+cypher runs in #7dcypher, 2 bars a turn. "7d grade <bar>" for a score. questions go in #faq."""
 
-WELCOME_LINES = ["{m} walk in this bitch. welcome to Seven7 Underground.\nwe're all sinners here. say who you are, then go drop 2 in #bar4bar.",
-                 "{m} pulled up. welcome to the underground.\nread #faq, then go see if you can flow in #bar4bar.",
-                 "{m} found the underground. welcome in.\nno cap, no slop. bars in #bar4bar, questions in #faq."]
+WELCOME_LINES = ["{m} walk in this bitch. welcome to Seven7 Underground.\nwe're all sinners here. say who you are, then go drop 2 in #7dcypher.",
+                 "{m} pulled up. welcome to the underground.\nread #faq, then go see if you can flow in #7dcypher.",
+                 "{m} found the underground. welcome in.\nno cap, no slop. bars in #7dcypher, questions in #faq."]
 GOODBYE_LINES = ["{n} left the underground. door stay open.",
                  "{n} logged off for good. we keep it moving.",
                  "{n} dipped. the cypher still runnin."]
@@ -248,17 +257,93 @@ async def setup_server(msg):
             ch = await g.create_text_channel(name, category=cat, overwrites=read_only, topic=topic, reason="Seven7 Underground setup")
             made.append(f"#{name}")
             await ch.send(text)
-    bar = find_channel(BAR_CHANNEL)
+    bar = next((c for c in g.text_channels if is_cypher(c)), None)
+    if bar and bar.name != BAR_CHANNEL and "bar4bar" in bar.name:
+        try:
+            await bar.edit(name=bar.name.replace("bar4bar", BAR_CHANNEL), reason="renamed to 7dcypher"); made.append("#bar4bar renamed #7dcypher")
+        except Exception as e:
+            print("rename failed:", e, flush=True)
     if bar:
         try:
             pins = await bar.pins()
-            if not any(p.author == me and "how it works" in p.content for p in pins):
-                p = await bar.send(BAR4BAR_RULES); await p.pin(); made.append("#bar4bar rules pinned")
+            old = [p for p in pins if p.author == me and "how it works" in p.content]
+            if old:
+                if old[0].content != BAR4BAR_RULES:
+                    await old[0].edit(content=BAR4BAR_RULES)
+            else:
+                p = await bar.send(BAR4BAR_RULES); await p.pin(); made.append("#7dcypher rules pinned")
         except Exception as e:
             print("pin failed:", e, flush=True)
+    try:
+        await setup_writers_block(g, made)
+    except Exception as e:
+        print("writers block setup failed:", e, flush=True)
     await msg.reply("Seven7 Underground setup done. made: " + (", ".join(made) if made else "nothing new, it was already set up") +
                     "\nslowmode on #submit-frequency is 6h (Discord max). Turn Manage Roles back off for 7Dee if you want.", mention_author=False)
 
+
+# ---------- writer's block: private practice rooms, like tickets ----------
+WB_LOBBY = "📝writers-block"
+WB_CATEGORY = "📝 WRITERS BLOCK"
+WB_LOBBY_TEXT = """**📝 writer's block**
+stuck? hit the button. you get a private room, just you and 7Dee.
+drop a line, ask for a prompt, or say "give me a blank". nobody else sees it.
+done? hit close in your room."""
+WB_RULES = ("\n\nWRITER'S BLOCK ROOM: this is a private practice room for one writer. Help them get words down. Keep replies short, 1 to 4 lines. "
+    "If they're empty, give a 2 bar prompt with the last word left as ____ or a topic plus an end sound. If they drop bars, answer with what they asked for: "
+    "a next bar in their rhyme, a fill for their blank, or (only if they ask) one fix. Push them to write the next line themselves. "
+    "Never write a whole verse unless they ask. Their bars stay theirs. No emojis, no dashes.\n")
+
+def wb_room_name(user):
+    return "📝" + (re.sub(r"[^a-z0-9]", "", user.name.lower())[:20] or str(user.id))
+
+def is_wb_room(ch):
+    cat = getattr(ch, "category", None)
+    return cat is not None and cat.name == WB_CATEGORY and getattr(ch, "name", "") != WB_LOBBY
+
+class WBOpen(discord.ui.View):
+    def __init__(self):
+        super().__init__(timeout=None)
+    @discord.ui.button(label="open a room", style=discord.ButtonStyle.secondary, custom_id="wb_open")
+    async def open_room(self, inter, button):
+        g = inter.guild
+        cat = discord.utils.get(g.categories, name=WB_CATEGORY)
+        name = wb_room_name(inter.user)
+        existing = discord.utils.get(cat.text_channels, name=name) if cat else None
+        if existing:
+            await inter.response.send_message(f"you already got a room: {existing.mention}", ephemeral=True); return
+        ow = {g.default_role: discord.PermissionOverwrite(view_channel=False),
+              inter.user: discord.PermissionOverwrite(view_channel=True, send_messages=True),
+              g.me: discord.PermissionOverwrite(view_channel=True, send_messages=True, manage_channels=True)}
+        try:
+            ch = await g.create_text_channel(name, category=cat, overwrites=ow, topic="private practice room", reason="writer's block room")
+        except Exception as e:
+            await inter.response.send_message(f"couldn't make the room: {e}", ephemeral=True); return
+        await inter.response.send_message(f"your room: {ch.mention}", ephemeral=True)
+        await ch.send(f"{inter.user.mention} this room is yours. drop a line, or say \"give me a blank\" and i'll start you off.", view=WBClose())
+
+class WBClose(discord.ui.View):
+    def __init__(self):
+        super().__init__(timeout=None)
+    @discord.ui.button(label="close room", style=discord.ButtonStyle.danger, custom_id="wb_close")
+    async def close_room(self, inter, button):
+        if not is_wb_room(inter.channel):
+            return
+        await inter.response.send_message("closing.")
+        await inter.channel.delete(reason="writer's block room closed")
+
+async def setup_writers_block(g, made):
+    me = g.me
+    cat = discord.utils.get(g.categories, name=WB_CATEGORY)
+    if cat is None:
+        cat = await g.create_category(WB_CATEGORY, reason="writer's block rooms"); made.append("writer's block category")
+    lobby = discord.utils.get(cat.text_channels, name=WB_LOBBY) or discord.utils.find(lambda c: "writers-block" in c.name, g.text_channels)
+    if lobby is None:
+        lobby = await g.create_text_channel(WB_LOBBY, category=cat, topic="hit the button for a private practice room",
+            overwrites={g.default_role: discord.PermissionOverwrite(send_messages=False), me: discord.PermissionOverwrite(send_messages=True)},
+            reason="writer's block lobby")
+        made.append(f"#{WB_LOBBY}")
+        await lobby.send(WB_LOBBY_TEXT, view=WBOpen())
 
 # ---------- writer's block cypher + artist posts (run in the cloud, PC can be off) ----------
 CYPHER_ROLE = os.getenv("CYPHER_ROLE", "Cypher")
@@ -302,7 +387,7 @@ async def cypher_loop():
     while not bot.is_closed():
         wait = random.uniform(10, 30) * 60 * (2 if cy["dead"] >= 3 else 1)
         await asyncio.sleep(wait)
-        ch = find_channel(BAR_CHANNEL)
+        ch = next((c for g in bot.guilds for c in g.text_channels if is_cypher(c)), None)
         if not ch or cy["paused"]:
             continue
         try:
@@ -392,7 +477,10 @@ async def on_message(msg):
         mode = "bars"
     elif isinstance(msg.channel, discord.DMChannel) and is_owner(msg.author):
         mode = "claude"
-    if not mode and getattr(msg.channel, "name", "") == BAR_CHANNEL and len(msg.content.strip()) >= 8:
+    if not mode and is_wb_room(msg.channel):
+        await ask("block", msg, msg.content.strip() or "give me a blank")
+        return
+    if not mode and is_cypher(msg.channel) and len(msg.content.strip()) >= 8:
         now = datetime.datetime.now().timestamp()
         if now - last_battle.get(msg.author.id, 0) < COOLDOWN:
             return
