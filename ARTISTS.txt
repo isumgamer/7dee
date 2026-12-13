@@ -1,0 +1,2 @@
+# Target artists for the every 3 hours post, one per line. Empty = no artist posts.
+# Dreyy will send the list.

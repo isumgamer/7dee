@@ -3,7 +3,7 @@
 #   BARS:   "7d <your bar or ask>"  -> bar for bar writing in Dreyy's style
 #   CLAUDE: "claude <anything>"     -> Claude as a personal assistant (owner only)
 # Owner only: "7d keep <bar>", "7d reject <bar> | why", "7d log", "7d reset", "claude reset"
-import os, re, collections, datetime, discord, anthropic
+import os, re, random, asyncio, collections, datetime, discord, anthropic
 import rhyme
 from dotenv import load_dotenv
 
@@ -28,9 +28,17 @@ def bars_system():
     return read("BARS_BRAIN.txt") + extra
 
 BAR_CHANNEL = os.getenv("BAR_CHANNEL", "bar4bar")
-BATTLE_RULES = ("\n\nBAR FOR BAR MODE (#bar4bar): this is a cypher to get ideas rolling and learn from each other. Reply with EXACTLY ONE BAR: one single line, nothing else. "
-    "If they dropped a bar, yours answers it: same end sound, close to the same syllable count, flips or builds off their words. If they asked you to go first, drop one bar to start. "
-    "No intro, no explaining, no emojis, no dashes, no second line. Never copy real artists' lyrics.\n")
+BATTLE_RULES = ("\n\nBAR FOR BAR MODE (#bar4bar): a friendly cypher to beat writer's block. Reply with EXACTLY TWO BARS: two lines, nothing else. "
+    "If they dropped bars, answer in this order: 1) catch their end sound as they'd say it, always, 2) flip one of their words into a new sense, 3) push their picture one step further. "
+    "Only switch topic if they stalled on the sound, the same image ran 3 turns, they asked a question, or it got too dark. Never switch the sound mid exchange. "
+    "Your bars are never longer than theirs. If they came weak, carry them; if they came strong, answer them properly. Leave them an easy end sound and never take the best word. "
+    "This is freestyle: never grade it, never call a member's bar generic, cliche, cooked, ass or slop, never list fixes. At most one short positive line naming the move they made, before your two bars, and usually none. "
+    "No bars about real people in the server, their looks or lives. Never reuse their line as your own, only flip it. No intro, no emojis, no dashes. Never copy real artists' lyrics.\n")
+OPENER_RULES = ("\n\nCYPHER OPENER: write the 2 opening bars that start a freestyle round in #bar4bar. Your job is to be answerable, not impressive: a serve, not a shot. "
+    "Pick ONE style: (A, most of the time) pattern seat: the same frame twice with the last word left as ____ for them to fill, like 'she want a date, i want a nap / she want the aux, i want the ____'; "
+    "(B) a rude question aimed at whoever answers; (C) bar 2 cut off right before the rhyme word; (D, rarely) a harder end sound. "
+    "9 to 12 syllables a bar, concrete things (food, phone, car, aux), easy open end sounds (ay, ight, ee, own, ack, ap). Never use the best answer word yourself. "
+    "Sometimes keep it plain and beatable. Fresh topic every time. Output only the two lines, no emojis, no dashes.\n")
 COOLDOWN = int(os.getenv("BATTLE_COOLDOWN", "15"))
 last_battle = {}
 
@@ -48,6 +56,11 @@ bot = discord.Client(intents=intents)
 async def on_ready():
     await bot.change_presence(activity=discord.Game("777 | 7d <bar>"))
     print(f"7Dee online as {bot.user}", flush=True)
+    global started
+    if not started:
+        started = True
+        bot.loop.create_task(cypher_loop())
+        bot.loop.create_task(artist_loop())
 
 def is_owner(user):
     return OWNER_ID and user.id == OWNER_ID
@@ -122,6 +135,19 @@ async def ask(mode, msg, text):
     memory[key_mem].append({"role": "assistant", "content": out})
     await send(msg, out, mode)
 
+async def gen(system, messages, effort="low", tools=None):
+    """One call with the Bearer fallback, for background posts (no message to reply to)."""
+    global ai
+    kw = dict(model=MODEL, max_tokens=8000, output_config={"effort": effort}, system=system, messages=messages)
+    if tools:
+        kw["tools"] = tools
+    try:
+        r = await ai.messages.create(**kw)
+    except anthropic.AuthenticationError:
+        ai = anthropic.AsyncAnthropic(auth_token=API_KEY)
+        r = await ai.messages.create(**kw)
+    return "".join(b.text for b in r.content if b.type == "text").strip()
+
 def log_line(kind, text):
     stamp = datetime.date.today().isoformat()
     with open(LOG, "a", encoding="utf-8") as f:
@@ -190,6 +216,105 @@ async def setup_server(msg):
     await msg.reply("Seven7 Underground setup done. made: " + (", ".join(made) if made else "nothing new, it was already set up") +
                     "\nslowmode on #submit-frequency is 6h (Discord max). Turn Manage Roles back off for 7Dee if you want.", mention_author=False)
 
+
+# ---------- writer's block cypher + artist posts (run in the cloud, PC can be off) ----------
+CYPHER_ROLE = os.getenv("CYPHER_ROLE", "Cypher")
+ARTIST_CHANNEL = os.getenv("ARTIST_CHANNEL", "chattin")
+ARTIST_HOURS = float(os.getenv("ARTIST_HOURS", "3"))
+cy = {"paused": False, "dead": 0, "posts": 0, "last_pinged": None, "pinged_at": {}, "ignored": collections.Counter(), "artists_recent": []}
+started = False
+
+def find_channel(name):
+    for g in bot.guilds:
+        for c in g.text_channels:
+            if c.name == name or name in c.name:
+                return c
+    return None
+
+async def recent_humans(ch, minutes):
+    cutoff = discord.utils.utcnow() - datetime.timedelta(minutes=minutes)
+    out = []
+    async for m in ch.history(limit=50, after=cutoff):
+        if not m.author.bot:
+            out.append(m)
+    return out
+
+def pick_ping(ch, active):
+    role = discord.utils.get(ch.guild.roles, name=CYPHER_ROLE)
+    now = datetime.datetime.now().timestamp()
+    people = []
+    for m in active:
+        u = m.author
+        if u in people or u.id == cy["last_pinged"] or cy["ignored"][u.id] >= 2:
+            continue
+        if now - cy["pinged_at"].get(u.id, 0) < 2 * 3600:
+            continue
+        if role and role not in getattr(u, "roles", []):
+            continue
+        people.append(u)
+    return random.choice(people) if people else None
+
+async def cypher_loop():
+    await bot.wait_until_ready()
+    while not bot.is_closed():
+        wait = random.uniform(10, 30) * 60 * (2 if cy["dead"] >= 3 else 1)
+        await asyncio.sleep(wait)
+        ch = find_channel(BAR_CHANNEL)
+        if not ch or cy["paused"]:
+            continue
+        try:
+            if await recent_humans(ch, 3):  # mid conversation, don't cut in
+                continue
+            active = await recent_humans(ch, 30)
+            bars = await gen(bars_system() + OPENER_RULES, [{"role": "user", "content": "drop the opener"}])
+            if not bars:
+                continue
+            cy["posts"] += 1
+            who = pick_ping(ch, active) if cy["posts"] % 5 == 0 else None
+            text = (f"{who.mention} you up next, i go first\n" if who else "") + bars
+            post = await ch.send(text, allowed_mentions=discord.AllowedMentions(users=True))
+            bot_msgs[post.id] = "battle"
+            if who:
+                cy["last_pinged"] = who.id
+                cy["pinged_at"][who.id] = datetime.datetime.now().timestamp()
+            await asyncio.sleep(8 * 60)
+            answered = [m async for m in ch.history(limit=20, after=post) if not m.author.bot]
+            if answered:
+                cy["dead"] = 0
+                if who:
+                    cy["ignored"][who.id] = 0
+            else:
+                cy["dead"] += 1
+                if who:
+                    cy["ignored"][who.id] += 1
+                third = await gen(bars_system() + "\n\nWrite ONE bar that answers the last opener's open slot, to show how the game works. One line only, no emojis, no dashes.",
+                                  [{"role": "user", "content": bars}])
+                if third:
+                    await ch.send(third.splitlines()[0])
+        except Exception as e:
+            print("cypher error:", e, flush=True)
+
+async def artist_loop():
+    await bot.wait_until_ready()
+    while not bot.is_closed():
+        await asyncio.sleep(ARTIST_HOURS * 3600)
+        names = [l.strip() for l in read("ARTISTS.txt").splitlines() if l.strip() and not l.startswith("#")]
+        ch = find_channel(ARTIST_CHANNEL)
+        if not names or not ch:
+            continue
+        try:
+            if await recent_humans(ch, 5):
+                continue
+            pool = [n for n in names if n not in cy["artists_recent"]] or names
+            name = random.choice(pool)
+            cy["artists_recent"] = (cy["artists_recent"] + [name])[-max(1, len(names) // 2):]
+            text = await gen(read("ARTIST_RULES.txt"), [{"role": "user", "content": f"Artist: {name}. Search for their newest music news, then write the post."}],
+                             effort="medium", tools=[{"type": "web_search_20260318", "name": "web_search", "max_uses": 3}])
+            if text and text.upper() != "SKIP":
+                await ch.send(text[-1900:], allowed_mentions=discord.AllowedMentions.none())
+        except Exception as e:
+            print("artist error:", e, flush=True)
+
 @bot.event
 async def on_message(msg):
     if msg.author.bot:
@@ -221,6 +346,20 @@ async def on_message(msg):
         return
 
     low = content.lower()
+    if mode == "bars" and low in ("cypher on", "cypher off") and msg.guild:
+        role = discord.utils.get(msg.guild.roles, name=CYPHER_ROLE)
+        try:
+            if not role:
+                role = await msg.guild.create_role(name=CYPHER_ROLE, mentionable=False, reason="opt in to cypher pings")
+            if low.endswith("on"):
+                await msg.author.add_roles(role); await msg.reply("you're in. i might tag you to freestyle.", mention_author=False)
+            else:
+                await msg.author.remove_roles(role); await msg.reply("you're out, no more tags.", mention_author=False)
+        except Exception as e:
+            await msg.reply(f"couldn't change the role: {e}", mention_author=False)
+        return
+    if mode == "bars" and is_owner(msg.author) and low in ("cypher pause", "cypher resume"):
+        cy["paused"] = low.endswith("pause"); await msg.add_reaction("✅"); return
     if mode == "bars" and low.startswith("grade"):  # anyone can get bars graded
         bars = content[5:].strip(" :")
         if not bars and msg.reference:
