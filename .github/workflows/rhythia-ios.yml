@@ -1,0 +1,54 @@
+name: Rhythia iOS build
+on:
+  push:
+    branches: [claude/project-thread-98y4gn]
+    paths: ['rhythia-ios/**', '.github/workflows/rhythia-ios.yml']
+  workflow_dispatch: {}
+env:
+  GODOT: 4.7.2
+  UPSTREAM_SHA: 355793b9fce07807dd8677788019ff7fd73828eb
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '10.0.x' }
+      - name: Get Rhythia client at the pinned commit
+        run: |
+          git clone https://github.com/Rhythia/Client.git client
+          git -C client checkout $UPSTREAM_SHA
+          python3 rhythia-ios/patch.py client
+      - name: Install Godot (.NET) and export templates
+        run: |
+          B=https://github.com/godotengine/godot-builds/releases/download/${GODOT}-stable
+          curl -fsSL -o godot.zip $B/Godot_v${GODOT}-stable_mono_macos.universal.zip
+          curl -fsSL -o tpl.tpz $B/Godot_v${GODOT}-stable_mono_export_templates.tpz
+          unzip -q godot.zip
+          T="$HOME/Library/Application Support/Godot/export_templates/${GODOT}.stable.mono"
+          mkdir -p "$T" && unzip -q tpl.tpz -d tpltmp && cp -R tpltmp/templates/* "$T/"
+          ls "$T" | head -30
+          echo "GODOT_BIN=$PWD/Godot_mono.app/Contents/MacOS/Godot" >> $GITHUB_ENV
+      - name: Import and export Xcode project
+        working-directory: client
+        run: |
+          "$GODOT_BIN" --headless --import || true
+          dotnet build -c Release || true
+          mkdir -p ../out/ios
+          "$GODOT_BIN" --headless --export-release "iOS" ../out/ios/Rhythia.xcodeproj
+          ls -R ../out/ios | head -40
+      - name: Build unsigned app with xcodebuild
+        working-directory: out/ios
+        run: |
+          xcodebuild -project Rhythia.xcodeproj -scheme Rhythia -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            -derivedDataPath build build
+          mkdir Payload && cp -R build/Build/Products/Release-iphoneos/*.app Payload/
+          zip -qr ../Rhythia-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with: { name: Rhythia-unsigned-ipa, path: out/Rhythia-unsigned.ipa }
+      - name: Show logs on failure
+        if: failure()
+        run: ls -la out client/.godot 2>/dev/null | head -50
