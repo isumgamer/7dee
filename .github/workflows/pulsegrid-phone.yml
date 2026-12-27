@@ -1,8 +1,0 @@
-name: Pulse Grid to phone
-on:
-  workflow_dispatch: {}
-jobs:
-  publish:
-    type: update
-    params:
-      branch: preview
