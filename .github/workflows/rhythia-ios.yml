@@ -34,7 +34,6 @@ jobs:
         working-directory: client
         run: |
           "$GODOT_BIN" --headless --import || true
-          dotnet build -c Release || true
           mkdir -p ../out/ios
           "$GODOT_BIN" --headless --export-release "iOS" ../out/ios/Rhythia.xcodeproj
           ls -R ../out/ios | head -40
